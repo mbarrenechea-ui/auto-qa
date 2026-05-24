@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Auto QA Conversion Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Thumbtack brand palette */
+    --tt-blue: #009FD9;
+    --tt-blue-dark: #007DAA;
+    --tt-blue-tint: #E5F4FB;
+    --tt-black: #2F3033;
+    --tt-black-300: #676D73;
+    --tt-gray: #D3D4D5;
+    --tt-gray-300: #E9ECED;
+    --tt-gray-200: #FAFAFA;
+    --tt-white: #FFFFFF;
+    --tt-green: #2DB783;
+    --tt-green-tint: #DFF4EB;
+    --tt-yellow: #FEBE14;
+    --tt-yellow-tint: #FFF5DC;
+    --tt-red: #FF5A5F;
+    --tt-red-tint: #FFE5E6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--tt-gray-200);
+    color: var(--tt-black);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  /* ============ APP SHELL ============ */
+  .app {
+    max-width: 1320px;
+    margin: 0 auto;
+    background: var(--tt-white);
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(47, 48, 51, 0.06);
+  }
+  .header {
+    background: var(--tt-white);
+    border-bottom: 1px solid var(--tt-gray-300);
+    padding: 28px 40px 20px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .brand-mark {
+    color: var(--tt-blue);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--tt-black);
+    letter-spacing: -0.5px;
+  }
+  .header .subtitle {
+    color: var(--tt-black-300);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .undo-area {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .undo-btn {
+    background: var(--tt-white);
+    color: var(--tt-black);
+    border: 1px solid var(--tt-gray);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .undo-btn:hover:not(:disabled) {
+    background: var(--tt-gray-200);
+    border-color: var(--tt-black-300);
+  }
+  .undo-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .undo-btn .icon { margin-right: 4px; }
+
+  /* ============ TABS ============ */
+  .tabs {
+    display: flex;
+    background: var(--tt-white);
+    border-bottom: 1px solid var(--tt-gray-300);
+    overflow-x: auto;
+    padding: 0 32px;
+  }
+  .tab {
+    padding: 14px 18px;
+    color: var(--tt-black-300);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    font-family: inherit;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--tt-black); }
+  .tab.active {
+    color: var(--tt-blue);
+    border-bottom-color: var(--tt-blue);
+  }
+  .tab-content {
+    padding: 32px 40px;
+    display: none;
+    min-height: 480px;
+  }
+  .tab-content.active { display: block; }
+
+  /* ============ PANEL HEADERS ============ */
+  .panel-title {
+    font-size: 22px;
+    color: var(--tt-black);
+    margin-bottom: 6px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .panel-sub {
+    color: var(--tt-black-300);
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    padding: 9px 18px;
+    background: var(--tt-blue);
+    color: var(--tt-white);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--tt-blue-dark); }
+  .btn-secondary {
+    background: var(--tt-white);
+    color: var(--tt-black);
+    border: 1px solid var(--tt-gray);
+  }
+  .btn-secondary:hover {
+    background: var(--tt-gray-200);
+    border-color: var(--tt-black-300);
+  }
+  .btn-danger {
+    background: var(--tt-white);
+    color: var(--tt-red);
+    border: 1px solid var(--tt-red);
+  }
+  .btn-danger:hover {
+    background: var(--tt-red);
+    color: var(--tt-white);
+  }
+  .btn-success {
+    background: var(--tt-green);
+    color: var(--tt-white);
+  }
+  .btn-success:hover { background: #259A6E; }
+  .btn-small {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ============ TABLES ============ */
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    background: var(--tt-white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--tt-gray-300);
+  }
+  .data-table th {
+    background: var(--tt-blue);
+    color: var(--tt-white);
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--tt-blue);
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--tt-gray-300);
+    vertical-align: middle;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr.row-editing { background: var(--tt-blue-tint); }
+  .data-table tr.row-editing td { border-bottom-color: var(--tt-blue); }
+  .data-table tr:nth-child(even):not(.row-editing) td { background: var(--tt-gray-200); }
+
+  /* Inline editable inputs (for non-assessment tabs) */
+  input.inline-input, select.inline-input, textarea.inline-input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--tt-gray-300);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--tt-white);
+    color: var(--tt-black);
+    transition: border-color 0.15s;
+  }
+  input.inline-input:hover, select.inline-input:hover, textarea.inline-input:hover {
+    border-color: var(--tt-gray);
+  }
+  input.inline-input:focus, select.inline-input:focus, textarea.inline-input:focus {
+    outline: none;
+    border-color: var(--tt-blue);
+    box-shadow: 0 0 0 3px var(--tt-blue-tint);
+  }
+  textarea.inline-input { resize: vertical; min-height: 50px; }
+  /* Disabled / dependent fields */
+  select.inline-input:disabled,
+  input.inline-input:disabled {
+    background: var(--tt-gray-200);
+    color: var(--tt-black-300);
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  /* Edit-mode inputs (for Assessment tab only) */
+  input.cell-input, select.cell-input, textarea.cell-input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--tt-blue);
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--tt-white);
+    color: var(--tt-black);
+  }
+  input.cell-input:focus, select.cell-input:focus, textarea.cell-input:focus {
+    outline: none;
+    border-color: var(--tt-blue-dark);
+    box-shadow: 0 0 0 3px var(--tt-blue-tint);
+  }
+
+  /* Computed cell */
+  .cell-computed {
+    color: var(--tt-black-300);
+    font-style: italic;
+  }
+  .lock-indicator {
+    color: var(--tt-gray);
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  /* ============ PILLS ============ */
+  .pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .pill-automate { background: var(--tt-green-tint); color: var(--tt-green); }
+  .pill-caution { background: var(--tt-yellow-tint); color: #B47800; }
+  .pill-manual { background: var(--tt-red-tint); color: var(--tt-red); }
+  .pill-deploy { background: var(--tt-green-tint); color: var(--tt-green); }
+  .pill-pending { background: var(--tt-gray-300); color: var(--tt-black-300); }
+  .pill-blocked { background: var(--tt-red-tint); color: var(--tt-red); }
+  .pill-calibrated { background: var(--tt-green-tint); color: var(--tt-green); }
+  .pill-not-calibrated { background: var(--tt-red-tint); color: var(--tt-red); }
+  .pill-awaiting { background: var(--tt-yellow-tint); color: #B47800; }
+
+  /* ============ README STYLES ============ */
+  .readme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .readme-card {
+    padding: 18px 20px;
+    background: var(--tt-gray-200);
+    border-radius: 8px;
+    border-left: 4px solid var(--tt-blue);
+  }
+  .readme-card-title {
+    color: var(--tt-black);
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  .readme-card-desc {
+    color: var(--tt-black-300);
+    font-size: 13px;
+  }
+  .info-box {
+    background: var(--tt-blue-tint);
+    padding: 18px 20px;
+    border-left: 4px solid var(--tt-blue);
+    border-radius: 8px;
+    margin-bottom: 24px;
+  }
+  .info-box-title {
+    font-weight: 700;
+    color: var(--tt-black);
+    margin-bottom: 6px;
+  }
+  .info-box-body { color: var(--tt-black); font-size: 13px; }
+  .key-rules {
+    background: var(--tt-gray-200);
+    padding: 20px;
+    border-radius: 8px;
+  }
+  .key-rules h3 {
+    color: var(--tt-black);
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .key-rules ol {
+    margin-left: 20px;
+    font-size: 13px;
+  }
+  .key-rules li { margin-bottom: 8px; color: var(--tt-black); }
+
+  /* ============ ASSESSMENT ============ */
+  .assessment-card {
+    background: var(--tt-white);
+    border: 1px solid var(--tt-gray-300);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .assessment-card.row-editing { background: var(--tt-blue-tint); border-color: var(--tt-blue); }
+  .assessment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+  .assessment-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--tt-black);
+    flex: 1;
+  }
+  .assessment-name input {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--tt-black);
+    width: 100%;
+    border: 1px solid var(--tt-blue);
+    background: var(--tt-white);
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+  }
+  .assessment-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .assessment-result .score-reveal {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--tt-black);
+  }
+  .assessment-result .score-reveal .of-total {
+    font-size: 14px;
+    color: var(--tt-black-300);
+    font-weight: 500;
+  }
+  .question-list { display: grid; gap: 16px; }
+  .question-block { padding-top: 8px; }
+  .question-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tt-black);
+    margin-bottom: 10px;
+  }
+  .question-text .qnum {
+    color: var(--tt-blue);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .answer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .answer-btn {
+    padding: 8px 14px;
+    background: var(--tt-white);
+    border: 1.5px solid var(--tt-gray);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tt-black);
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .answer-btn:hover:not(:disabled) {
+    border-color: var(--tt-blue);
+    background: var(--tt-blue-tint);
+  }
+  .answer-btn.selected {
+    background: var(--tt-blue);
+    border-color: var(--tt-blue);
+    color: var(--tt-white);
+  }
+  .answer-btn:disabled { cursor: default; opacity: 0.85; }
+  .answer-btn:disabled:not(.selected) {
+    border-color: var(--tt-gray-300);
+    color: var(--tt-black-300);
+  }
+
+  /* ============ RULE BUILDER ============ */
+  .builder-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px;
+  }
+  .form-row { margin-bottom: 16px; }
+  .form-row label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--tt-black-300);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .assembled-label {
+    color: var(--tt-blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .assembled-rule {
+    background: var(--tt-black);
+    color: var(--tt-white);
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    max-height: 540px;
+    overflow-y: auto;
+  }
+  .copy-btn {
+    background: var(--tt-blue);
+    color: var(--tt-white);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    margin-top: 12px;
+  }
+  .copy-btn:hover { background: var(--tt-blue-dark); }
+
+  /* ============ MODAL ============ */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(47, 48, 51, 0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-backdrop.active { display: flex; }
+  .modal {
+    background: var(--tt-white);
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 460px;
+    width: 92%;
+    box-shadow: 0 20px 60px rgba(47, 48, 51, 0.2);
+  }
+  .modal-title { font-size: 18px; font-weight: 700; color: var(--tt-black); margin-bottom: 12px; }
+  .modal-body { font-size: 14px; color: var(--tt-black); margin-bottom: 20px; line-height: 1.5; }
+  .modal-body strong { font-weight: 700; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--tt-black);
+    color: var(--tt-white);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(47, 48, 51, 0.2);
+    opacity: 0;
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ============ CHEAT SHEET ============ */
+  .cheat-section { margin-bottom: 32px; }
+  .cheat-header {
+    color: var(--tt-blue);
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--tt-blue);
+  }
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .anatomy-card {
+    padding: 18px;
+    background: var(--tt-gray-200);
+    border-left: 4px solid var(--tt-blue);
+    border-radius: 6px;
+  }
+  .anatomy-num {
+    color: var(--tt-blue);
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .anatomy-title {
+    color: var(--tt-black);
+    font-weight: 700;
+    margin: 4px 0 8px;
+    font-size: 14px;
+  }
+  .anatomy-desc { font-size: 12px; color: var(--tt-black); }
+  .anatomy-example {
+    font-size: 11px;
+    color: var(--tt-black-300);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--tt-gray-300);
+    font-style: italic;
+  }
+  .anti-table .dont { color: var(--tt-red); font-style: italic; }
+  .anti-table .do { color: var(--tt-green); }
+  .anti-pattern-name { color: var(--tt-red); font-weight: 700; }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tips-grid h4 { color: var(--tt-black); margin-bottom: 10px; font-size: 14px; font-weight: 700; }
+  .tips-grid ul { list-style: none; padding: 0; }
+  .tips-grid li {
+    padding: 5px 0;
+    font-size: 13px;
+    color: var(--tt-black);
+    padding-left: 14px;
+    position: relative;
+  }
+  .tips-grid li::before {
+    content: '\2022';
+    color: var(--tt-blue);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* ============ STATS ROW ============ */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    padding: 18px 20px;
+    background: var(--tt-white);
+    border: 1px solid var(--tt-gray-300);
+    border-radius: 8px;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--tt-black-300);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stat-value { font-size: 22px; color: var(--tt-black); font-weight: 700; }
+  .stat-detail { font-size: 12px; color: var(--tt-black-300); margin-top: 4px; }
+
+  /* ============ WORKFLOW DOC ============ */
+  .doc-frame {
+    background: var(--tt-white);
+    border: 1px solid var(--tt-gray-300);
+    border-radius: 8px;
+    padding: 40px 48px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .doc-frame h2 {
+    color: var(--tt-blue);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--tt-blue);
+  }
+  .doc-frame h2:first-child { margin-top: 0; }
+  .doc-frame h3 {
+    color: var(--tt-black);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+  }
+  .doc-frame p { margin-bottom: 12px; font-size: 14px; color: var(--tt-black); }
+  .doc-frame ul, .doc-frame ol { margin: 8px 0 16px 24px; }
+  .doc-frame li { margin-bottom: 6px; font-size: 14px; color: var(--tt-black); }
+  .doc-frame .doc-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 12px 0 24px;
+    font-size: 13px;
+    border: 1px solid var(--tt-gray-300);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .doc-frame .doc-table th {
+    background: var(--tt-blue);
+    color: var(--tt-white);
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .doc-frame .doc-table td {
+    padding: 10px 14px;
+    border-top: 1px solid var(--tt-gray-300);
+    vertical-align: top;
+  }
+  .doc-frame .doc-table tr:nth-child(even) td { background: var(--tt-gray-200); }
+  .doc-frame .doc-callout {
+    background: var(--tt-blue-tint);
+    border-left: 4px solid var(--tt-blue);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 16px 0 24px;
+  }
+  .doc-frame .doc-callout-title { font-weight: 700; color: var(--tt-black); margin-bottom: 4px; font-size: 14px; }
+  .doc-frame .doc-callout-body { color: var(--tt-black); font-size: 13px; }
+
+  /* ============ HELP LEGEND ============ */
+  .help-legend {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--tt-black-300);
+    flex-wrap: wrap;
+  }
+  .help-legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+  @media (max-width: 1100px) {
+    .builder-container { grid-template-columns: 1fr; }
+    .anatomy-grid { grid-template-columns: 1fr 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+      <button class="btn btn-danger" id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- PICKER MODAL -->
+<div class="modal-backdrop" id="picker-backdrop">
+  <div class="modal">
+    <div class="modal-title" id="picker-title"></div>
+    <div class="modal-body" id="picker-body">
+      <div id="picker-options" style="display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="picker-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="app">
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="brand-mark">Thumbtack &middot; Auto QA</div>
+        <h1>Conversion Workbook</h1>
+        <div class="subtitle">Behavior automation workflow &middot; v2.1</div>
+      </div>
+      <div class="undo-area">
+        <button class="undo-btn" id="export-btn" title="Download a backup JSON file of all data">
+          <span class="icon">&#x2913;</span> Export
+        </button>
+        <button class="undo-btn" id="import-btn" title="Load a previously saved backup file">
+          <span class="icon">&#x2912;</span> Import
+        </button>
+        <input type="file" id="import-file" accept=".json,application/json" style="display: none;">
+        <button class="undo-btn" id="undo-btn" disabled title="Undo last action">
+          <span class="icon">&#x21A9;</span> Undo
+        </button>
+      </div>
+    </div>
+    <div class="help-legend" style="margin-top: 14px;">
+      <span id="conn-indicator" style="display: inline-flex; align-items: center; gap: 6px;">
+        <span class="conn-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--tt-black-300); display: inline-block;"></span>
+        <span class="conn-label" style="font-weight: 600;">Initializing...</span>
+      </span>
+      <span>Most tabs use inline editing &mdash; type to change values.</span>
+      <span>Automation Assessment requires explicit Edit mode.</span>
+      <span><strong>Use Export</strong> to save your work to a file. Refreshing the page wipes everything &mdash; export often.</span>
+    </div>
+  </div>
+
+  <div id="demo-mode-banner" style="display: none; background: var(--tt-yellow-tint); border-bottom: 1px solid var(--tt-yellow); padding: 12px 40px; font-size: 13px; color: var(--tt-black);">
+    <strong>Demo mode.</strong> This workbook is running with in-memory data only. Changes will be lost on refresh unless you click Export.
+    To switch to live mode, paste a deployed Apps Script URL into the <code style="background: var(--tt-white); padding: 2px 6px; border-radius: 3px; font-family: monospace;">APPS_SCRIPT_URL</code> constant near the top of the file's &lt;script&gt; block.
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="readme">README</button>
+    <button class="tab" data-tab="workflow">Workflow</button>
+    <button class="tab" data-tab="intake">Behavior Queue</button>
+    <button class="tab" data-tab="assessment">Automation Assessment</button>
+    <button class="tab" data-tab="builder">Rule Builder</button>
+    <button class="tab" data-tab="tests">Test Cases</button>
+    <button class="tab" data-tab="graduation">Sign-off Checklist</button>
+    <button class="tab" data-tab="manual">Manual Score Library</button>
+    <button class="tab" data-tab="cheat">Cheat Sheet</button>
+  </div>
+
+  <!-- ============== README ============== -->
+  <div id="tab-readme" class="tab-content active">
+    <div class="panel-title">How this workbook works</div>
+    <div class="panel-sub">A guided tour of every tab and how they connect</div>
+    <div class="readme-grid">
+      <div class="readme-card">
+        <div class="readme-card-title">1. Start in Behavior Queue</div>
+        <div class="readme-card-desc">Log every behavior identified for automation.</div>
+      </div>
+      <div class="readme-card">
+        <div class="readme-card-title">2. Assess in Automation Assessment</div>
+        <div class="readme-card-desc">Answer 6 questions. Get a recommendation.</div>
+      </div>
+      <div class="readme-card">
+        <div class="readme-card-title">3. Build in Rule Builder</div>
+        <div class="readme-card-desc">Decompose the behavior. Watch the rule assemble live.</div>
+      </div>
+      <div class="readme-card">
+        <div class="readme-card-title">4. Test in Test Cases</div>
+        <div class="readme-card-desc">50+ samples. Auto-computed calibration.</div>
+      </div>
+      <div class="readme-card">
+        <div class="readme-card-title">5. Sign off in Sign-off Checklist</div>
+        <div class="readme-card-desc">Lead QA &rarr; Manager &rarr; QPM (always final).</div>
+      </div>
+      <div class="readme-card">
+        <div class="readme-card-title">Side path: Manual Score Library</div>
+        <div class="readme-card-desc">For behaviors that stay manually scored.</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title">How rows are protected</div>
+      <div class="info-box-body">Most tabs use inline editing for speed &mdash; type directly into cells. The <strong>Automation Assessment</strong> tab is the exception: it uses an explicit Edit / Save / Cancel flow because changing question answers silently changes the recommendation, which we don't want to happen by accident. Computed values (Calibration in Test Cases, Ready-to-deploy in Graduation) are always read-only.</div>
+    </div>
+
+    <div class="key-rules">
+      <h3>Key rules</h3>
+      <ol>
+        <li>Behaviors move through the workflow as a team. Analysts may pick up or hand off behaviors at any stage based on workload.</li>
+        <li>Pass criteria: 80% calibration standard, 90% for auto-fail / caution-flagged behaviors.</li>
+        <li>Minimum sample: 50 interactions standard, higher for auto-fail or caution-flagged.</li>
+        <li>Don't force automation. Manual Score Library is a valid outcome.</li>
+        <li><strong>Sequential sign-off:</strong> Each gate is locked until the previous one signs off.</li>
+        <li>Quarterly review of Manual Score Library &mdash; items may become automatable later.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============== WORKFLOW ============== -->
+  <div id="tab-workflow" class="tab-content">
+    <div class="panel-title">Workflow</div>
+    <div class="panel-sub">The full SOP for the behavior automation workflow, rendered inline.</div>
+
+    <div class="doc-frame">
+      <h2>1. Purpose</h2>
+      <p>This document describes how Lead QA and Sr. QA Analysts convert manually-scored behaviors into Gen AI rules for our QA platform. It is platform-agnostic by design &mdash; the workflow applies regardless of which detection vendor is in use.</p>
+      <p><em>Out of scope:</em></p>
+      <ul>
+        <li>Platform configuration and admin (handled separately)</li>
+        <li>Post-launch calibration, dispute handling, governance</li>
+      </ul>
+
+      <h2>2. Roles</h2>
+      <p>Behaviors move through the workflow as a team. Analysts may pick up or hand off behaviors at any stage as workload and priorities shift.</p>
+      <table class="doc-table">
+        <thead><tr><th style="width: 28%;">Role</th><th>Responsibilities</th></tr></thead>
+        <tbody>
+          <tr><td><strong>QPM</strong></td><td>Final sign-off before the behavior rule goes live. Approves all Manual Score Library entries and changes to this workflow document (SOP).</td></tr>
+          <tr><td><strong>QA Manager</strong></td><td>Reviews after Lead QA has signed off every other criterion. Manager sign-off is required before QPM provides final approval. Approves every rule that Lead QA approves.</td></tr>
+          <tr><td><strong>Lead QA</strong></td><td>Reviews weekly pipeline. First-line sign-off on every checklist criterion before Manager and QPM review.</td></tr>
+          <tr><td><strong>Lead QA and Sr. QA Analyst</strong></td><td>Performs stages: behavior intake, assessment, rule drafting, validation, sign-off checklist. Behaviors can be picked up or handed off across the team based on workload.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3. Workflow at a glance</h2>
+      <p>Each behavior moves through five stages with two possible outcomes: rule deployed OR routed to Manual Score Library.</p>
+      <table class="doc-table">
+        <thead><tr><th style="width: 6%;">#</th><th style="width: 24%;">Stage</th><th>What happens</th><th style="width: 24%;">Output</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Behavior Intake</strong></td><td>Log the behavior, scorecard parameter, LOB, source.</td><td>Row in Behavior Queue tab</td></tr>
+          <tr><td>2</td><td><strong>Automation Assessment</strong></td><td>Answer 6 structured questions. Workbook recommends Automate or Manual.</td><td>Recommendation + routing</td></tr>
+          <tr><td>3</td><td><strong>Rule Construction</strong></td><td>Decompose the behavior into rule components. Workbook assembles the draft.</td><td>Draft Gen AI rule</td></tr>
+          <tr><td>4</td><td><strong>Validation</strong></td><td>Test rule against sample interactions. Compare to manual scoring.</td><td>Calibration % + iteration log</td></tr>
+          <tr><td>5</td><td><strong>Sign-off</strong></td><td>Lead QA signs off all criteria. Manager signs off. QPM provides final approval.</td><td>Live rule in QA platform</td></tr>
+        </tbody>
+      </table>
+
+      <div class="doc-callout">
+        <div class="doc-callout-title">Sequential sign-off rule</div>
+        <div class="doc-callout-body">Every rule moves through three sequential gates in this order: <strong>Lead QA &rarr; QA Manager &rarr; QPM (final).</strong> Lead QA reviews every checklist criterion and marks each Yes. Then Manager reviews and signs off. Then QPM provides final approval. Each gate stays Pending until the previous one is cleared. Auto-fail and non-auto-fail rules follow the same sign-off sequence &mdash; the only difference is the validation threshold (90% / 100 samples vs 80% / 50 samples).</div>
+      </div>
+
+      <h2>4. Validation pass criteria</h2>
+      <table class="doc-table">
+        <thead><tr><th>Behavior type</th><th style="width: 25%;">Min calibration</th><th style="width: 25%;">Min sample</th></tr></thead>
+        <tbody>
+          <tr><td>Standard behavior</td><td><strong>80%</strong></td><td>50 interactions</td></tr>
+          <tr><td>Automate with caution flag</td><td><strong>90%</strong></td><td>100 interactions</td></tr>
+          <tr><td>Auto-fail or compliance</td><td><strong>90%</strong></td><td>100 interactions</td></tr>
+        </tbody>
+      </table>
+      <p>Sample must include both positive and negative cases. Minimum negative cases: 30% of total sample.</p>
+
+      <h2>5. Manual Score Library</h2>
+      <p>Behaviors that should remain manually scored route to the Manual Score Library tab. Each entry requires approval before being added. The library is reviewed quarterly by QPM &mdash; as Gen AI capabilities improve or as the team develops better rule-writing skills, items can be re-assessed and potentially moved into automation.</p>
+      <p>Each entry must include:</p>
+      <ul>
+        <li>Behavior name and scorecard parameter</li>
+        <li>Documented reason for staying manual (from the Automation Assessment)</li>
+        <li>Manual scoring guidance (1-2 sentences for analysts who will score it)</li>
+      </ul>
+
+      <h2>6. Blind spots</h2>
+      <ul>
+        <li>Skipping negative examples. The rule will fire on edge cases you didn't anticipate.</li>
+        <li>Writing vague intent. "Agent showed empathy" is unscoreable.</li>
+        <li>Over-automating. If the assessment recommends Manual, move forward and revisit in the next quarterly review.</li>
+        <li>Reusing the same validation sample. Pull fresh interactions for each iteration.</li>
+        <li>Bypassing the sequential sign-off.</li>
+        <li>Stagnation. Oversight of recurring reviews. Follow scheduled review to keep options open.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============== BEHAVIOR QUEUE ============== -->
+  <div id="tab-intake" class="tab-content">
+    <div class="panel-title">Behavior Queue</div>
+    <div class="panel-sub">Behaviors identified for automation, awaiting assessment. Click cells to edit directly.</div>
+    <div class="toolbar"><button class="btn" onclick="addIntake()">+ New behavior</button></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Behavior</th>
+          <th>Scorecard Parameter</th>
+          <th style="width: 130px;">LOB</th>
+          <th style="width: 90px;">Auto-fail</th>
+          <th style="width: 110px;">Owner</th>
+          <th style="width: 140px;">Status</th>
+          <th style="width: 80px;"></th>
+        </tr>
+      </thead>
+      <tbody id="intake-body"></tbody>
+    </table>
+  </div>
+
+  <!-- ============== ASSESSMENT (Edit-protected) ============== -->
+  <div id="tab-assessment" class="tab-content">
+    <div class="panel-title">Automation Assessment</div>
+    <div class="panel-sub">Answer six structured questions for each behavior. Recommendation reveals automatically once all six are answered.</div>
+    <div class="stat-row">
+      <div class="stat" style="border-top: 4px solid var(--tt-green);">
+        <div class="stat-label">High confidence</div>
+        <div class="stat-value">Automate</div>
+        <div class="stat-detail">Standard validation: 80% / 50+ samples</div>
+      </div>
+      <div class="stat" style="border-top: 4px solid var(--tt-yellow);">
+        <div class="stat-label">Medium confidence</div>
+        <div class="stat-value">Automate with caution</div>
+        <div class="stat-detail">Tighter validation: 90% / 100+ samples</div>
+      </div>
+      <div class="stat" style="border-top: 4px solid var(--tt-red);">
+        <div class="stat-label">Low confidence</div>
+        <div class="stat-value">Manual Score Library</div>
+        <div class="stat-detail">Document reason, quarterly review</div>
+      </div>
+    </div>
+    <div class="toolbar"><button class="btn" onclick="addAssessment()">+ New assessment</button></div>
+    <div id="assessment-list"></div>
+  </div>
+
+  <!-- ============== RULE BUILDER ============== -->
+  <div id="tab-builder" class="tab-content">
+    <div class="panel-title">Rule Builder</div>
+    <div class="panel-sub">Build a Gen AI rule from structured components. Type to edit; the draft assembles as you go.</div>
+    <div class="toolbar">
+      <select id="builder-select" onchange="loadDraft()" style="max-width: 320px; padding: 8px 12px; border: 1px solid var(--tt-gray); border-radius: 6px; font-family: inherit; font-size: 13px;"></select>
+      <button class="btn" onclick="addDraft()">+ New draft</button>
+    </div>
+    <div id="builder-form"></div>
+  </div>
+
+  <!-- ============== TEST CASES ============== -->
+  <div id="tab-tests" class="tab-content">
+    <div class="panel-title">Test Cases</div>
+    <div class="panel-sub">Per-interaction validation results. Active when the platform is live.</div>
+    <div class="toolbar"><button class="btn" onclick="addTest()">+ New test</button></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 80px;">Test ID</th>
+          <th>Behavior</th>
+          <th>Interaction</th>
+          <th style="width: 100px;">Expected</th>
+          <th style="width: 100px;">Actual</th>
+          <th style="width: 130px;">Calibration</th>
+          <th>Notes</th>
+          <th style="width: 80px;"></th>
+        </tr>
+      </thead>
+      <tbody id="tests-body"></tbody>
+    </table>
+    <div id="calibration-summary" style="margin-top: 28px;"></div>
+  </div>
+
+  <!-- ============== SIGN-OFF ============== -->
+  <div id="tab-graduation" class="tab-content">
+    <div class="panel-title">Sign-off Checklist</div>
+    <div class="panel-sub">Final sign-off before deploying a Gen AI rule. <strong>Lead QA signs off all criteria, then Manager, then QPM (always final). Every rule follows the same sequence.</strong></div>
+    <div class="toolbar"><button class="btn" onclick="addGrad()">+ New entry</button></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Behavior</th>
+          <th style="width: 80px;">Auto-fail</th>
+          <th style="width: 80px;">Pass</th>
+          <th style="width: 100px;">Sample OK</th>
+          <th style="width: 90px;">Complete</th>
+          <th style="width: 100px;">Dup check</th>
+          <th style="width: 100px;">Lead QA</th>
+          <th style="width: 110px;">Manager</th>
+          <th style="width: 100px;">QPM</th>
+          <th style="width: 130px;">Ready?</th>
+          <th style="width: 80px;"></th>
+        </tr>
+      </thead>
+      <tbody id="grad-body"></tbody>
+    </table>
+  </div>
+
+  <!-- ============== MANUAL ============== -->
+  <div id="tab-manual" class="tab-content">
+    <div class="panel-title">Manual Score Library</div>
+    <div class="panel-sub">Behaviors that should remain manually scored. Reviewed quarterly.</div>
+    <div class="toolbar"><button class="btn" onclick="addManual()">+ Add to library</button></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Behavior</th>
+          <th style="width: 130px;">LOB</th>
+          <th>Reason kept manual</th>
+          <th>Manual scoring guidance</th>
+          <th style="width: 80px;"></th>
+        </tr>
+      </thead>
+      <tbody id="manual-body"></tbody>
+    </table>
+  </div>
+
+  <!-- ============== CHEAT SHEET ============== -->
+  <div id="tab-cheat" class="tab-content">
+    <div class="panel-title">Rule Construction Cheat Sheet</div>
+    <div class="panel-sub">Reference for writing Gen AI rules that actually work</div>
+
+    <div class="cheat-section">
+      <div class="cheat-header">Anatomy of a good rule</div>
+      <div class="anatomy-grid">
+        <div class="anatomy-card">
+          <div class="anatomy-num">1 &middot; Intent</div>
+          <div class="anatomy-title">What to detect</div>
+          <div class="anatomy-desc">One sentence. Specific, observable, anchored to concrete language.</div>
+          <div class="anatomy-example">Example: "Agent acknowledged the customer's stated frustration with specific reference to the issue raised."</div>
+        </div>
+        <div class="anatomy-card">
+          <div class="anatomy-num">2 &middot; Trigger</div>
+          <div class="anatomy-title">When it fires</div>
+          <div class="anatomy-desc">Full call, opening, after an event. Be specific about timing.</div>
+          <div class="anatomy-example">Example: "After customer expresses dissatisfaction or repeats a concern."</div>
+        </div>
+        <div class="anatomy-card">
+          <div class="anatomy-num">3 &middot; Positive</div>
+          <div class="anatomy-title">3+ should-fire</div>
+          <div class="anatomy-desc">Real quotes when possible. Vary the phrasing. Include borderline cases.</div>
+          <div class="anatomy-example">Example: Agent: "I understand the billing error is frustrating &mdash; let me fix it now."</div>
+        </div>
+        <div class="anatomy-card">
+          <div class="anatomy-num">4 &middot; Negative</div>
+          <div class="anatomy-title">3+ should-NOT-fire</div>
+          <div class="anatomy-desc">Critical for precision. Include lookalikes that should NOT fire.</div>
+          <div class="anatomy-example">Example: Generic "OK" or "I see" without referencing the customer's actual issue.</div>
+        </div>
+        <div class="anatomy-card">
+          <div class="anatomy-num">5 &middot; Edge cases</div>
+          <div class="anatomy-title">The hard ones</div>
+          <div class="anatomy-desc">If humans hesitate on it, the AI will too. Document the rule.</div>
+          <div class="anatomy-example">Example: Acknowledgment that comes BEFORE the customer raises the concern doesn't count.</div>
+        </div>
+        <div class="anatomy-card">
+          <div class="anatomy-num">6 &middot; Output</div>
+          <div class="anatomy-title">Yes/No output</div>
+          <div class="anatomy-desc">Yes/No for binary checks. Use Yes/No/N/A when the rule may not apply to every call.</div>
+          <div class="anatomy-example">Example: Yes/No &mdash; either the agent acknowledged or they didn't. Pick Yes/No/N/A when the rule doesn't apply to certain call types (e.g., transfer calls).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cheat-section">
+      <div class="cheat-header">Five common anti-patterns</div>
+      <table class="data-table anti-table">
+        <thead>
+          <tr><th>Anti-pattern</th><th>Don't write this</th><th>Write this instead</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="anti-pattern-name">Vague intent</span></td>
+            <td class="dont">"Agent showed empathy."</td>
+            <td class="do">"Agent verbally acknowledged the customer's specific concern with reference to the issue raised."</td>
+          </tr>
+          <tr>
+            <td><span class="anti-pattern-name">Subjective without anchor</span></td>
+            <td class="dont">"Agent had a positive attitude."</td>
+            <td class="do">"Agent used affirmative language (e.g., 'happy to help', 'absolutely') at least once in the call."</td>
+          </tr>
+          <tr>
+            <td><span class="anti-pattern-name">Missing negative examples</span></td>
+            <td class="dont">Only describes when to fire &mdash; no guidance on what to skip.</td>
+            <td class="do">Always include 3+ negative cases. Without them, false-positive rate skyrockets.</td>
+          </tr>
+          <tr>
+            <td><span class="anti-pattern-name">Trigger too broad</span></td>
+            <td class="dont">"Throughout the call, did the agent..."</td>
+            <td class="do">"In the first 30 seconds of the call, did the agent..." &mdash; be specific about WHEN.</td>
+          </tr>
+          <tr>
+            <td><span class="anti-pattern-name">Mixed output types</span></td>
+            <td class="dont">Asking for Yes/No but also "why" in a single rule.</td>
+            <td class="do">Keep the output simple. Pick Yes/No or Yes/No/N/A and stick with it &mdash; don't mix outcome types.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cheat-section">
+      <div class="cheat-header">Tips for writing positive &amp; negative examples</div>
+      <div class="tips-grid">
+        <div>
+          <h4>Positive examples</h4>
+          <ul>
+            <li>Use actual quotes when possible &mdash; real agent language from call transcripts.</li>
+            <li>Vary the phrasing &mdash; identical examples make a brittle rule.</li>
+            <li>Include borderline cases &mdash; the toughest "should fire" calls.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Negative examples</h4>
+          <ul>
+            <li>Include similar-sounding non-matches (AI confusion points).</li>
+            <li>Include time/speaker variations (right phrase, wrong moment).</li>
+            <li>Include scripted/rote language that LOOKS right but lacks substance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// CONFIG - PASTE YOUR APPS SCRIPT URL HERE TO GO LIVE
+// =====================================================
+// To connect this workbook to a Google Sheet via Apps Script:
+//   1. Follow setup_guide.md to deploy the Apps Script
+//   2. Paste the Web app URL between the quotes below
+//   3. Reload the page - the workbook will load data from your Sheet
+//
+// Leave empty for demo mode (in-memory state with Export/Import)
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxySLYRvTT2OiYITyVKLzBY3qC-YTYfYVoAz255l2SLHp8qX9X-M3E6eoceCLnlDTpH/exec';
+
+// Maps the HTML's state keys to the backend tab names
+const TAB_NAMES = {
+  intake:       'behavior_queue',
+  assessments:  'assessments',
+  drafts:       'drafts',
+  tests:        'tests',
+  grad:         'signoff',
+  manual:       'manual_library'
+};
+
+// =====================================================
+// API LAYER
+// =====================================================
+// Thin wrapper around fetch() that talks to the Apps Script.
+// When APPS_SCRIPT_URL is empty, api.* functions throw - callers fall back
+// to in-memory mutations via the isLiveMode() check.
+
+function isLiveMode() {
+  return APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://');
+}
+
+async function apiCall(method, params, body) {
+  if (!isLiveMode()) {
+    throw new Error('Not in live mode - APPS_SCRIPT_URL is not configured');
+  }
+  // ALL requests sent as POST with form-encoded body containing JSON.
+  // This is a "simple request" per CORS spec, no preflight needed.
+  // Apps Script sees the form-encoded body but we put a JSON payload inside it.
+  const payload = body || params || {};
+  const formData = new FormData();
+  formData.append('payload', JSON.stringify(payload));
+  const resp = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    body: formData,
+    // Note: do NOT set Content-Type header explicitly - the browser will set
+    // multipart/form-data with the right boundary, which is CORS-safe.
+    redirect: 'follow'
+  });
+  if (!resp.ok) throw new Error('HTTP ' + resp.status + ' from API');
+  const json = await resp.json();
+  if (!json.ok) throw new Error(json.error || 'API returned ok:false');
+  return json;
+}
+
+const api = {
+  ping:        ()                    => apiCall('POST', { action: 'ping' }),
+  list:        (tab)                 => apiCall('POST', { action: 'list', tab }),
+  get:         (tab, id)             => apiCall('POST', { action: 'get', tab, id }),
+  add:         (tab, data)           => apiCall('POST', null, { action: 'add', tab, data }),
+  update:      (tab, id, data)       => apiCall('POST', null, { action: 'update', tab, id, data }),
+  remove:      (tab, id)             => apiCall('POST', null, { action: 'delete', tab, id }),
+  importBulk:  (payload)             => apiCall('POST', null, { action: 'import', payload })
+};
+
+// =====================================================
+// CONNECTION STATUS
+// =====================================================
+let connectionStatus = 'unknown';   // 'live', 'demo', 'error'
+function setConnectionStatus(status, detail) {
+  connectionStatus = status;
+  const indicator = document.getElementById('conn-indicator');
+  if (!indicator) return;
+  const dot = indicator.querySelector('.conn-dot');
+  const label = indicator.querySelector('.conn-label');
+  if (status === 'live') {
+    dot.style.background = 'var(--tt-green)';
+    label.textContent = 'Live - syncing to Google Sheet';
+    label.style.color = 'var(--tt-green)';
+  } else if (status === 'demo') {
+    dot.style.background = 'var(--tt-black-300)';
+    label.textContent = 'Demo mode - changes in memory only';
+    label.style.color = 'var(--tt-black-300)';
+  } else if (status === 'error') {
+    dot.style.background = 'var(--tt-red)';
+    label.textContent = 'Connection error: ' + (detail || 'unable to reach API');
+    label.style.color = 'var(--tt-red)';
+  }
+}
+
+// =====================================================
+// LIVE-MODE PERSISTENCE HELPERS
+// =====================================================
+
+// Saving indicator - shows "Saving..." next to the connection indicator
+let savingCount = 0;
+function startSaving() {
+  savingCount++;
+  updateSavingIndicator();
+}
+function endSaving() {
+  savingCount = Math.max(0, savingCount - 1);
+  updateSavingIndicator();
+}
+function updateSavingIndicator() {
+  const indicator = document.getElementById('conn-indicator');
+  if (!indicator) return;
+  const label = indicator.querySelector('.conn-label');
+  if (savingCount > 0) {
+    label.textContent = 'Saving...';
+    label.style.color = 'var(--tt-blue)';
+  } else if (connectionStatus === 'live') {
+    label.textContent = 'Live - syncing to Google Sheet';
+    label.style.color = 'var(--tt-green)';
+  }
+}
+
+// Debounced update: typing into an input should not fire on every keystroke
+const updateTimers = new Map();
+function scheduleUpdate(tab, id, data, delay = 600) {
+  const key = tab + ':' + id;
+  if (updateTimers.has(key)) clearTimeout(updateTimers.get(key));
+  const timer = setTimeout(async () => {
+    updateTimers.delete(key);
+    if (!isLiveMode() || !id) return;
+    startSaving();
+    try {
+      await api.update(tab, id, data);
+    } catch (err) {
+      console.error('Update failed', err);
+      showToast('Save failed: ' + err.message);
+    } finally {
+      endSaving();
+    }
+  }, delay);
+  updateTimers.set(key, timer);
+}
+
+// Immediate update: dropdowns, checkbox-style fields - fire right away
+async function immediateUpdate(tab, id, data) {
+  if (!isLiveMode() || !id) return;
+  startSaving();
+  try {
+    await api.update(tab, id, data);
+  } catch (err) {
+    console.error('Update failed', err);
+    showToast('Save failed: ' + err.message);
+  } finally {
+    endSaving();
+  }
+}
+
+// Maps client camelCase state objects to server snake_case format
+function clientToServer_intake(r) {
+  return {
+    name: r.name, scorecard_parameter: r.param, lob: r.lob,
+    autofail: r.autofail, owner: r.owner, status: r.status
+  };
+}
+function clientToServer_assessment(r) {
+  return {
+    behavior_name: r.name,
+    q1_transcript_verifiable: r.answers.q1 || '',
+    q2_subjectivity: r.answers.q2 || '',
+    q3_clear_examples: r.answers.q3 || '',
+    q4_external_context: r.answers.q4 || '',
+    q5_channel_consistent: r.answers.q5 || '',
+    q6_autofail_or_compliance: r.answers.q6 || ''
+  };
+}
+function clientToServer_draft(r) {
+  return {
+    behavior_name: r.name, intent: r.intent,
+    trigger_condition: r.trigger, positive_examples: r.positive,
+    negative_examples: r.negative, edge_cases: r.edge,
+    output_type: r.output
+  };
+}
+function clientToServer_test(r) {
+  return {
+    behavior_name: r.behavior, interaction_reference: r.interaction,
+    expected: r.expected, actual: r.actual, notes: r.notes
+  };
+}
+function clientToServer_grad(r) {
+  return {
+    behavior_name: r.behavior, autofail: r.autofail,
+    pass_criteria_met: r.pass, sample_size_met: r.sample,
+    components_complete: r.complete, duplicate_check_done: r.dup,
+    lead_qa_signoff: r.leadSignoff, manager_signoff: r.managerSignoff,
+    qpm_signoff: r.qpmSignoff
+  };
+}
+function clientToServer_manual(r) {
+  return {
+    behavior_name: r.name, lob: r.lob,
+    reason_kept_manual: r.reason, manual_scoring_guidance: r.guidance
+  };
+}
+
+// =====================================================
+// STATE
+// =====================================================
+const LOB_OPTIONS = ['Sales','Service','Success','Trust & Safety','General'];
+const STATUS_OPTIONS = ['Intake','Assessed','Triaged','In Rule Build','In Testing','Graduated','Routed to Manual','Rejected'];
+const YNP_OPTIONS = ['Yes','No','Pending','N/A'];
+const YN_OPTIONS = ['Yes','No'];
+
+
+const state = {
+  intake: [
+    { name: 'Mini-Miranda Disclosure', param: 'Compliance: Required Disclosures', lob: 'Trust & Safety', autofail: 'Yes', owner: 'J. Smith', status: 'Triaged' },
+    { name: 'Empathy on Escalation', param: 'CX: Customer Empathy', lob: 'Service', autofail: 'No', owner: 'M. Lee', status: 'Assessed' },
+    { name: 'Refund Policy Stated Correctly', param: 'Sales: Compliance', lob: 'Sales', autofail: 'Yes', owner: 'J. Smith', status: 'Intake' },
+    { name: 'Agent Tone Matches Customer Mood', param: 'CX: Tone Adaptation', lob: 'Service', autofail: 'No', owner: 'M. Lee', status: 'Routed to Manual' }
+  ],
+  assessments: [
+    { name: 'Mini-Miranda Disclosure', answers: { q1: 'Yes - fully', q2: 'Objective', q3: 'Yes - many', q4: 'No', q5: 'Yes', q6: 'Yes' } },
+    { name: 'Empathy on Escalation', answers: { q1: 'Yes - mostly', q2: 'Mixed', q3: 'Yes - some', q4: 'Some', q5: 'Yes', q6: 'No' } },
+    { name: 'Agent Tone Matches Customer Mood', answers: { q1: 'Partially', q2: 'Highly subjective', q3: 'No - vague', q4: 'Heavy', q5: 'No', q6: 'No' } }
+  ],
+  drafts: [
+    { name: 'Mini-Miranda Disclosure',
+      intent: 'Agent stated the FDCPA Mini-Miranda disclosure within the first 30 seconds of the call.',
+      trigger: 'Opening of call (first 30 seconds), agent speaker only',
+      positive: '1. Agent: "This is an attempt to collect a debt"\n2. Agent: "Any information obtained will be used for that purpose"\n3. Agent: "I\'m calling regarding a debt; this is an attempt to collect"',
+      negative: '1. Customer says the phrase (only agent counts)\n2. Agent mentions phrase after 30 seconds (out of window)\n3. Agent uses similar but non-compliant wording',
+      edge: 'Phrasing variations are common; rule should detect intent not just exact phrase.',
+      output: 'Yes/No' },
+    { name: 'Empathy on Escalation',
+      intent: 'Agent verbally acknowledged the customer\'s stated concern or emotion using specific reference to the issue raised.',
+      trigger: 'After customer expresses frustration, dissatisfaction, or escalation request',
+      positive: '1. Agent: "I understand this delay has been frustrating"\n2. Agent: "I hear that you\'re upset about the billing issue"\n3. Agent paraphrases the customer\'s specific complaint',
+      negative: '1. Generic acknowledgment without referencing issue ("OK", "I see")\n2. Acknowledgment that comes before customer raises concern\n3. Acknowledgment by customer (only agent counts)',
+      edge: 'Distinguish empathy from rote scripts. Must reference the specific issue, not boilerplate.',
+      output: 'Yes/No' }
+  ],
+  tests: [
+    { id: 'TC-001', behavior: 'Mini-Miranda Disclosure', interaction: 'CALL-2026-05-16-001', expected: 'Yes', actual: 'Yes', notes: 'Clean detect at 0:18' },
+    { id: 'TC-002', behavior: 'Mini-Miranda Disclosure', interaction: 'CALL-2026-05-16-007', expected: 'Yes', actual: 'Yes', notes: 'Detect at 0:24' },
+    { id: 'TC-003', behavior: 'Mini-Miranda Disclosure', interaction: 'CALL-2026-05-16-012', expected: 'Yes', actual: 'No', notes: 'Agent paraphrased; rule missed' },
+    { id: 'TC-004', behavior: 'Mini-Miranda Disclosure', interaction: 'CALL-2026-05-16-019', expected: 'No', actual: 'No', notes: 'Negative case; clean' },
+    { id: 'TC-005', behavior: 'Mini-Miranda Disclosure', interaction: 'CALL-2026-05-16-025', expected: 'No', actual: 'No', notes: 'Negative case; clean' }
+  ],
+  grad: [
+    { behavior: 'Mini-Miranda Disclosure', autofail: 'Yes', pass: 'Yes', sample: 'Yes', complete: 'Yes', dup: 'Yes', leadSignoff: 'Yes', managerSignoff: 'Pending', qpmSignoff: 'Pending' },
+    { behavior: 'Empathy on Escalation', autofail: 'No', pass: 'Pending', sample: 'Yes', complete: 'Yes', dup: 'Pending', leadSignoff: 'Pending', managerSignoff: 'Pending', qpmSignoff: 'Pending' }
+  ],
+  manual: [
+    { name: 'Agent Tone Matches Customer Mood', lob: 'Service',
+      reason: 'Highly subjective; requires interpreting tone shifts and matching them.',
+      guidance: 'Listen for whether the agent\'s energy, pace, and word choice shifted to match the customer\'s emotional state. Score 1-5.' },
+    { name: 'Agent Closed With Personal Touch', lob: 'Success',
+      reason: 'Too many valid variations; what counts as "personal" is contextual.',
+      guidance: 'Score based on whether the close felt tailored vs scripted. Consider customer history, conversation depth.' }
+  ]
+};
+
+// Edit mode tracking (Assessment tab only)
+let assessmentEditing = null;
+let assessmentSnapshot = null;
+
+// One-level undo
+let undoStack = null;
+function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+function snapshot() { return deepClone(state); }
+function pushUndo(label) {
+  undoStack = { label: label, state: snapshot() };
+  document.getElementById('undo-btn').disabled = false;
+  document.getElementById('undo-btn').title = 'Undo: ' + label;
+}
+function doUndo() {
+  if (!undoStack) return;
+  state.intake = undoStack.state.intake;
+  state.assessments = undoStack.state.assessments;
+  state.drafts = undoStack.state.drafts;
+  state.tests = undoStack.state.tests;
+  state.grad = undoStack.state.grad;
+  state.manual = undoStack.state.manual;
+  undoStack = null;
+  document.getElementById('undo-btn').disabled = true;
+  document.getElementById('undo-btn').title = 'Undo last action';
+  assessmentEditing = null;
+  assessmentSnapshot = null;
+  renderAll();
+  showToast('Undone');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ===================== MODAL =====================
+function confirmAction(title, body, onConfirm, opts) {
+  opts = opts || {};
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = body;
+  const confirmBtn = document.getElementById('modal-confirm');
+  confirmBtn.textContent = opts.confirmLabel || 'Confirm';
+  confirmBtn.className = 'btn ' + (opts.confirmClass || 'btn-danger');
+  document.getElementById('modal-backdrop').classList.add('active');
+  const close = () => document.getElementById('modal-backdrop').classList.remove('active');
+  const newConfirm = confirmBtn.cloneNode(true);
+  confirmBtn.parentNode.replaceChild(newConfirm, confirmBtn);
+  newConfirm.onclick = () => { close(); onConfirm(); };
+  document.getElementById('modal-cancel').onclick = close;
+}
+
+function showPicker(title, instruction, options, onPick) {
+  document.getElementById('picker-title').textContent = title;
+  const optsEl = document.getElementById('picker-options');
+  // Set instruction at top
+  optsEl.innerHTML = `<div style="font-size: 13px; color: var(--tt-black-300); margin-bottom: 12px;">${escapeHtml(instruction)}</div>`;
+  // Render each option as a button-style row
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-secondary';
+    btn.style.cssText = 'text-align: left; display: flex; flex-direction: column; align-items: flex-start; padding: 12px 14px; gap: 2px; width: 100%; cursor: pointer;';
+    btn.innerHTML = `
+      <span style="font-weight: 700; color: var(--tt-black);">${escapeHtml(opt.label)}</span>
+      ${opt.hint ? `<span style="font-size: 11px; color: var(--tt-black-300);">${escapeHtml(opt.hint)}</span>` : ''}
+    `;
+    btn.onclick = () => {
+      document.getElementById('picker-backdrop').classList.remove('active');
+      onPick(opt.value);
+    };
+    optsEl.appendChild(btn);
+  });
+  document.getElementById('picker-backdrop').classList.add('active');
+  document.getElementById('picker-cancel').onclick = () => {
+    document.getElementById('picker-backdrop').classList.remove('active');
+  };
+}
+
+// ===================== TABS =====================
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+  };
+});
+
+// ===================== ASSESSMENT HELPERS =====================
+const questionDefs = [
+  { id: 'q1', text: 'Can the behavior be verified from a transcript alone?',
+    opts: { 'Yes - fully': 3, 'Yes - mostly': 2, 'Partially': 1, 'No': 0 } },
+  { id: 'q2', text: 'How subjective is the scoring?',
+    opts: { 'Objective': 3, 'Mixed': 2, 'Highly subjective': 0 } },
+  { id: 'q3', text: 'Are there clear positive and negative examples?',
+    opts: { 'Yes - many': 3, 'Yes - some': 2, 'No - vague': 0 } },
+  { id: 'q4', text: 'Does scoring depend on context outside the moment?',
+    opts: { 'No': 3, 'Some': 2, 'Heavy': 0 } },
+  { id: 'q5', text: 'Is the behavior consistent across channels (voice, chat)?',
+    opts: { 'Yes': 3, 'Mixed': 2, 'No': 1 } },
+  { id: 'q6', text: 'Is this an auto-fail or compliance item?',
+    opts: { 'No': 3, 'Yes': 0 } }
+];
+
+function calcScore(answers) {
+  let total = 0;
+  questionDefs.forEach(q => {
+    const v = answers[q.id];
+    if (v && q.opts[v] !== undefined) total += q.opts[v];
+  });
+  return total;
+}
+function isAssessmentComplete(answers) {
+  return questionDefs.every(q => answers[q.id]);
+}
+function getReco(score) {
+  if (score >= 13) return { cls: 'pill-automate', text: 'Automate', detail: 'Standard validation: 80% / 50+ samples' };
+  if (score >= 8) return { cls: 'pill-caution', text: 'Automate with caution', detail: 'Tighter validation: 90% / 100+ samples' };
+  return { cls: 'pill-manual', text: 'Route to Manual Score Library', detail: 'Document reason, quarterly review' };
+}
+
+// ===================== HTML HELPERS =====================
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function selectInline(options, current, onchangeHandler, disabled) {
+  const dis = disabled ? 'disabled' : '';
+  return `<select class="inline-input" onchange="${onchangeHandler}" ${dis}>
+    ${options.map(o => `<option value="${o}" ${current === o ? 'selected' : ''}>${o}</option>`).join('')}
+  </select>`;
+}
+
+// ===================== INTAKE (inline editable) =====================
+function renderIntake() {
+  const body = document.getElementById('intake-body');
+  body.innerHTML = '';
+  state.intake.forEach((row, idx) => {
+    const _id = row._id || '';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="inline-input" value="${escapeHtml(row.name)}" oninput="state.intake[${idx}].name = this.value; scheduleUpdate('behavior_queue', '${_id}', clientToServer_intake(state.intake[${idx}]));"></td>
+      <td><input class="inline-input" value="${escapeHtml(row.param)}" oninput="state.intake[${idx}].param = this.value; scheduleUpdate('behavior_queue', '${_id}', clientToServer_intake(state.intake[${idx}]));"></td>
+      <td>${selectInline(LOB_OPTIONS, row.lob, `state.intake[${idx}].lob = this.value; immediateUpdate('behavior_queue', '${_id}', clientToServer_intake(state.intake[${idx}]));`)}</td>
+      <td>${selectInline(YN_OPTIONS, row.autofail, `state.intake[${idx}].autofail = this.value; immediateUpdate('behavior_queue', '${_id}', clientToServer_intake(state.intake[${idx}]));`)}</td>
+      <td><input class="inline-input" value="${escapeHtml(row.owner)}" oninput="state.intake[${idx}].owner = this.value; scheduleUpdate('behavior_queue', '${_id}', clientToServer_intake(state.intake[${idx}]));"></td>
+      <td>${selectInline(STATUS_OPTIONS, row.status, `state.intake[${idx}].status = this.value; immediateUpdate('behavior_queue', '${_id}', clientToServer_intake(state.intake[${idx}]));`)}</td>
+      <td><div class="row-actions">
+        <button class="btn btn-small btn-danger" onclick="deleteRow('intake', ${idx})">Delete</button>
+      </div></td>
+    `;
+    body.appendChild(tr);
+  });
+}
+async function addIntake() {
+  pushUndo('Add behavior to Behavior Queue');
+  const newRow = { name: '', param: '', lob: 'Service', autofail: 'No', owner: '', status: 'Intake' };
+  if (isLiveMode()) {
+    startSaving();
+    try {
+      const result = await api.add('behavior_queue', clientToServer_intake(newRow));
+      newRow._id = result.id;
+      state.intake.push(newRow);
+      renderIntake();
+    } catch (err) {
+      showToast('Could not add: ' + err.message);
+    } finally {
+      endSaving();
+    }
+  } else {
+    state.intake.push(newRow);
+    renderIntake();
+  }
+}
+
+// ===================== ASSESSMENT (Edit-protected) =====================
+function renderAssessment() {
+  const list = document.getElementById('assessment-list');
+  list.innerHTML = '';
+  // Render newest first: iterate in reverse, but keep the original index for state mutations
+  const indices = state.assessments.map((_, i) => i).reverse();
+  indices.forEach(idx => {
+    const row = state.assessments[idx];
+    const isEdit = assessmentEditing === idx;
+    const complete = isAssessmentComplete(row.answers);
+    const score = complete ? calcScore(row.answers) : null;
+    const reco = complete ? getReco(score) : null;
+    const card = document.createElement('div');
+    card.className = 'assessment-card' + (isEdit ? ' row-editing' : '');
+
+    let resultHtml = '';
+    if (complete) {
+      resultHtml = `
+        <div class="assessment-result">
+          <div class="score-reveal">${score}<span class="of-total"> / 18</span></div>
+          <span class="pill ${reco.cls}">${reco.text}</span>
+        </div>`;
+    } else {
+      const answered = questionDefs.filter(q => row.answers[q.id]).length;
+      resultHtml = `
+        <div class="assessment-result">
+          <div style="font-size: 12px; color: var(--tt-black-300);">${answered} of 6 answered</div>
+        </div>`;
+    }
+
+    const nameHtml = isEdit
+      ? `<input value="${escapeHtml(row.name)}" oninput="state.assessments[${idx}].name = this.value">`
+      : escapeHtml(row.name);
+
+    const questionsHtml = questionDefs.map((q, qi) => {
+      const current = row.answers[q.id] || '';
+      const buttons = Object.keys(q.opts).map(o => {
+        const isSelected = current === o;
+        const handler = isEdit ? `onclick="setAnswer(${idx}, '${q.id}', '${o}')"` : '';
+        const dis = isEdit ? '' : 'disabled';
+        return `<button class="answer-btn ${isSelected ? 'selected' : ''}" ${handler} ${dis}>${o}</button>`;
+      }).join('');
+      return `
+        <div class="question-block">
+          <div class="question-text"><span class="qnum">Q${qi + 1}.</span>${q.text}</div>
+          <div class="answer-buttons">${buttons}</div>
+        </div>`;
+    }).join('');
+
+    const actionsHtml = isEdit
+      ? `<div style="margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end;">
+           <button class="btn btn-small btn-success" onclick="saveAssessmentEdit(${idx})">Save</button>
+           <button class="btn btn-small btn-secondary" onclick="cancelAssessmentEdit(${idx})">Cancel</button>
+         </div>`
+      : `<div style="margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end;">
+           <button class="btn btn-small btn-secondary" onclick="startAssessmentEdit(${idx})">Edit</button>
+           <button class="btn btn-small btn-danger" onclick="deleteRow('assessment', ${idx})">Delete</button>
+         </div>`;
+
+    card.innerHTML = `
+      <div class="assessment-header">
+        <div class="assessment-name">${nameHtml}</div>
+        ${resultHtml}
+      </div>
+      <div class="question-list">${questionsHtml}</div>
+      ${actionsHtml}
+    `;
+    list.appendChild(card);
+  });
+}
+function setAnswer(idx, qid, val) {
+  if (assessmentEditing !== idx) return;
+  state.assessments[idx].answers[qid] = val;
+  renderAssessment();
+}
+function startAssessmentEdit(idx) {
+  if (assessmentEditing !== null && assessmentEditing !== idx) {
+    showToast('Save or cancel your current edit first');
+    return;
+  }
+  assessmentEditing = idx;
+  assessmentSnapshot = deepClone(state.assessments[idx]);
+  renderAssessment();
+}
+async function saveAssessmentEdit(idx) {
+  pushUndo('Edit assessment');
+  const row = state.assessments[idx];
+  if (isLiveMode() && row._id) {
+    startSaving();
+    try {
+      await api.update('assessments', row._id, clientToServer_assessment(row));
+    } catch (err) {
+      showToast('Save failed: ' + err.message);
+    } finally {
+      endSaving();
+    }
+  }
+  assessmentEditing = null;
+  assessmentSnapshot = null;
+  renderAssessment();
+  showToast('Saved');
+}
+function cancelAssessmentEdit(idx) {
+  if (assessmentSnapshot) {
+    state.assessments[idx] = assessmentSnapshot;
+  }
+  assessmentEditing = null;
+  assessmentSnapshot = null;
+  renderAssessment();
+}
+async function addAssessment() {
+  // Show picker: behaviors from Behavior Queue not yet assessed
+  const assessedNames = new Set(state.assessments.map(a => a.name));
+  const available = state.intake.filter(b => b.name && !assessedNames.has(b.name)).map(b => b.name);
+  const options = [
+    ...available.map(name => ({ label: name, value: name, hint: 'From Behavior Queue' })),
+    { label: '+ Type a new behavior name (not in queue)', value: '__custom__', hint: 'Create a behavior not yet logged in the Behavior Queue' }
+  ];
+  showPicker('Add Assessment', 'Select a behavior from the Behavior Queue to assess.', options, async (val) => {
+    pushUndo('Add assessment');
+    const behaviorName = val === '__custom__' ? 'New behavior' : val;
+    const newRow = { name: behaviorName, answers: {} };
+    if (isLiveMode()) {
+      startSaving();
+      try {
+        const result = await api.add('assessments', clientToServer_assessment(newRow));
+        newRow._id = result.id;
+      } catch (err) {
+        showToast('Could not add: ' + err.message);
+        endSaving();
+        return;
+      }
+      endSaving();
+    }
+    state.assessments.push(newRow);
+    assessmentEditing = state.assessments.length - 1;
+    assessmentSnapshot = deepClone(state.assessments[assessmentEditing]);
+    renderAssessment();
+    document.getElementById('tab-assessment').scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// ===================== RULE BUILDER (inline editable) =====================
+function renderBuilder() {
+  const sel = document.getElementById('builder-select');
+  sel.innerHTML = state.drafts.map((d, i) => `<option value="${i}">${escapeHtml(d.name)}</option>`).join('');
+  if (state.drafts.length === 0) {
+    document.getElementById('builder-form').innerHTML = '<div style="padding: 48px; text-align: center; color: var(--tt-black-300); background: var(--tt-gray-200); border-radius: 8px;">No drafts yet. Click + New draft.</div>';
+    return;
+  }
+  loadDraft();
+}
+function loadDraft() {
+  if (state.drafts.length === 0) return;
+  const idx = parseInt(document.getElementById('builder-select').value || 0);
+  const d = state.drafts[idx];
+  const form = document.getElementById('builder-form');
+
+  const field = (label, value, fieldKey, multiline) => {
+    const input = multiline
+      ? `<textarea class="inline-input" oninput="updateDraft(${idx}, '${fieldKey}', this.value)">${escapeHtml(value)}</textarea>`
+      : `<input class="inline-input" value="${escapeHtml(value)}" oninput="updateDraft(${idx}, '${fieldKey}', this.value)">`;
+    return `<div class="form-row"><label>${label}</label>${input}</div>`;
+  };
+
+  form.innerHTML = `
+    <div class="builder-container">
+      <div>
+        ${field('Behavior name', d.name, 'name', false)}
+        ${field('1. Rule Intent (one sentence)', d.intent, 'intent', true)}
+        ${field('2. Trigger Condition', d.trigger, 'trigger', true)}
+        ${field('3. Positive Examples (3+)', d.positive, 'positive', true)}
+        ${field('4. Negative Examples (3+)', d.negative, 'negative', true)}
+        ${field('5. Edge Cases', d.edge, 'edge', true)}
+        <div class="form-row">
+          <label>6. Expected Output</label>
+          <select class="inline-input" onchange="updateDraft(${idx}, 'output', this.value)">
+            <option value="Yes/No" ${d.output === 'Yes/No' ? 'selected' : ''}>Yes/No</option>
+            <option value="Yes/No/N/A" ${d.output === 'Yes/No/N/A' ? 'selected' : ''}>Yes/No/N/A</option>
+          </select>
+        </div>
+        <div style="margin-top: 16px; display: flex; gap: 8px;">
+          <button class="btn btn-small btn-danger" onclick="deleteRow('builder', ${idx})">Delete draft</button>
+        </div>
+      </div>
+      <div>
+        <div class="assembled-label">Assembled Draft Rule &mdash; paste into platform</div>
+        <div class="assembled-rule" id="assembled-${idx}">${escapeHtml(assembleRule(d))}</div>
+        <button class="copy-btn" onclick="copyAssembled(${idx})">Copy assembled rule</button>
+      </div>
+    </div>
+  `;
+}
+function updateDraft(idx, field, val) {
+  state.drafts[idx][field] = val;
+  const el = document.getElementById('assembled-' + idx);
+  if (el) el.textContent = assembleRule(state.drafts[idx]);
+  if (field === 'name') {
+    const sel = document.getElementById('builder-select');
+    const opt = sel.options[idx];
+    if (opt) opt.text = val;
+  }
+  // Sync to backend (debounced for text fields, immediate for output dropdown)
+  const draft = state.drafts[idx];
+  if (draft._id) {
+    if (field === 'output') {
+      immediateUpdate('drafts', draft._id, clientToServer_draft(draft));
+    } else {
+      scheduleUpdate('drafts', draft._id, clientToServer_draft(draft));
+    }
+  }
+}
+function assembleRule(d) {
+  return `INTENT: ${d.intent || '(not set)'}
+
+TRIGGER: ${d.trigger || '(not set)'}
+
+OUTPUT FORMAT: ${d.output || '(not set)'}
+
+WHEN TO ANSWER YES (positive examples):
+${d.positive || '(not set)'}
+
+WHEN TO ANSWER NO (negative examples):
+${d.negative || '(not set)'}
+
+EDGE CASES TO HANDLE:
+${d.edge || '(not set)'}`;
+}
+function copyAssembled(idx) {
+  const text = assembleRule(state.drafts[idx]);
+  navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard'));
+}
+function addDraft() {
+  // Show picker: behaviors whose Automation Assessment is Automate or Caution AND no draft exists yet
+  const existingDraftNames = new Set(state.drafts.map(d => d.name));
+  const eligibleAssessments = state.assessments.filter(a => {
+    if (existingDraftNames.has(a.name)) return false;
+    if (!isAssessmentComplete(a.answers)) return false;
+    const score = calcScore(a.answers);
+    return score >= 8;
+  });
+  const options = [
+    ...eligibleAssessments.map(a => {
+      const score = calcScore(a.answers);
+      const reco = getReco(score);
+      return { label: a.name, value: a.name, hint: reco.text };
+    }),
+    { label: '+ Create blank draft', value: '__blank__', hint: 'Start from scratch without an assessment' }
+  ];
+  if (options.length === 1) {
+    showPicker('Add Draft', 'No assessed behaviors are eligible for automation yet. Complete an Automation Assessment first, or start blank.', options, (val) => createDraft(val));
+  } else {
+    showPicker('Add Draft', 'Select a behavior recommended for automation, or start blank.', options, (val) => createDraft(val));
+  }
+}
+async function createDraft(val) {
+  pushUndo('Add new draft');
+  const isBlank = val === '__blank__';
+  const newDraft = {
+    name: isBlank ? 'New rule' : val,
+    intent: '', trigger: '', positive: '', negative: '', edge: '',
+    output: 'Yes/No'
+  };
+  if (isLiveMode()) {
+    startSaving();
+    try {
+      const result = await api.add('drafts', clientToServer_draft(newDraft));
+      newDraft._id = result.id;
+    } catch (err) {
+      showToast('Could not add: ' + err.message);
+      endSaving();
+      return;
+    }
+    endSaving();
+  }
+  state.drafts.push(newDraft);
+  renderBuilder();
+  document.getElementById('builder-select').value = state.drafts.length - 1;
+  loadDraft();
+}
+
+// ===================== TESTS (inline editable) =====================
+function renderTests() {
+  const body = document.getElementById('tests-body');
+  body.innerHTML = '';
+  state.tests.forEach((t, idx) => {
+    const _id = t._id || '';
+    const cal = t.expected && t.actual ? (t.expected === t.actual ? 'Calibrated' : 'Not Calibrated') : '';
+    const calPill = cal === 'Calibrated' ? '<span class="pill pill-calibrated">Calibrated</span>' :
+                    cal === 'Not Calibrated' ? '<span class="pill pill-not-calibrated">Not Calibrated</span>' :
+                    '<span style="color: var(--tt-gray); font-size: 11px;">computed</span>';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escapeHtml(t.id || _id)}</td>
+      <td><input class="inline-input" value="${escapeHtml(t.behavior)}" oninput="state.tests[${idx}].behavior = this.value; renderCalibrationSummary(); scheduleUpdate('tests', '${_id}', clientToServer_test(state.tests[${idx}]));"></td>
+      <td><input class="inline-input" value="${escapeHtml(t.interaction)}" oninput="state.tests[${idx}].interaction = this.value; scheduleUpdate('tests', '${_id}', clientToServer_test(state.tests[${idx}]));"></td>
+      <td>${selectInline(['', 'Yes', 'No', 'N/A'], t.expected, `state.tests[${idx}].expected = this.value; immediateUpdate('tests', '${_id}', clientToServer_test(state.tests[${idx}])); renderTests();`)}</td>
+      <td>${selectInline(['', 'Yes', 'No', 'N/A'], t.actual, `state.tests[${idx}].actual = this.value; immediateUpdate('tests', '${_id}', clientToServer_test(state.tests[${idx}])); renderTests();`)}</td>
+      <td class="cell-computed">${calPill}</td>
+      <td><input class="inline-input" value="${escapeHtml(t.notes)}" oninput="state.tests[${idx}].notes = this.value; scheduleUpdate('tests', '${_id}', clientToServer_test(state.tests[${idx}]));"></td>
+      <td><div class="row-actions">
+        <button class="btn btn-small btn-danger" onclick="deleteRow('tests', ${idx})">Delete</button>
+      </div></td>
+    `;
+    body.appendChild(tr);
+  });
+  renderCalibrationSummary();
+}
+function renderCalibrationSummary() {
+  const byBehavior = {};
+  state.tests.forEach(t => {
+    if (!t.expected || !t.actual) return;
+    if (!byBehavior[t.behavior]) byBehavior[t.behavior] = { total: 0, calibrated: 0 };
+    byBehavior[t.behavior].total++;
+    if (t.expected === t.actual) byBehavior[t.behavior].calibrated++;
+  });
+  const html = `
+    <div style="font-size: 14px; color: var(--tt-black); font-weight: 700; margin-bottom: 10px;">Calibration summary by behavior</div>
+    <table class="data-table" style="max-width: 560px;">
+      <thead><tr><th>Behavior</th><th style="width: 80px;">Tests</th><th style="width: 130px;">Calibration %</th></tr></thead>
+      <tbody>
+        ${Object.keys(byBehavior).length === 0
+          ? '<tr><td colspan="3" style="text-align: center; color: var(--tt-black-300);">No completed tests yet</td></tr>'
+          : Object.entries(byBehavior).map(([behavior, v]) => {
+              const pct = (v.calibrated / v.total * 100).toFixed(1);
+              const color = pct >= 80 ? 'var(--tt-green)' : pct >= 60 ? '#B47800' : 'var(--tt-red)';
+              return `<tr><td>${escapeHtml(behavior)}</td><td>${v.total}</td><td style="font-weight: 700; color: ${color}">${pct}%</td></tr>`;
+            }).join('')}
+      </tbody>
+    </table>
+  `;
+  document.getElementById('calibration-summary').innerHTML = html;
+}
+async function addTest() {
+  pushUndo('Add test case');
+  const n = state.tests.length + 1;
+  const newRow = { id: 'TC-' + String(n).padStart(3, '0'), behavior: '', interaction: '', expected: '', actual: '', notes: '' };
+  if (isLiveMode()) {
+    startSaving();
+    try {
+      const result = await api.add('tests', clientToServer_test(newRow));
+      newRow._id = result.id;
+      newRow.id = result.id;
+    } catch (err) {
+      showToast('Could not add: ' + err.message);
+      endSaving();
+      return;
+    }
+    endSaving();
+  }
+  state.tests.push(newRow);
+  renderTests();
+}
+
+// ===================== GRADUATION (inline editable; manager column gated) =====================
+function renderGrad() {
+  const body = document.getElementById('grad-body');
+  body.innerHTML = '';
+  state.grad.forEach((g, idx) => {
+    const _id = g._id || '';
+    const allLeadYes = g.pass === 'Yes' && g.sample === 'Yes' && g.complete === 'Yes' && g.dup === 'Yes' && g.leadSignoff === 'Yes';
+
+    const managerDisabled = !allLeadYes;
+    if (g.managerSignoff === 'N/A') g.managerSignoff = 'Pending';
+
+    const qpmDisabled = !(allLeadYes && g.managerSignoff === 'Yes');
+
+    let readyHtml;
+    const anyExplicitNo = [g.pass, g.sample, g.complete, g.dup, g.leadSignoff, g.managerSignoff, g.qpmSignoff].includes('No');
+
+    if (anyExplicitNo) {
+      readyHtml = '<span class="pill pill-blocked">NO &mdash; blocked</span>';
+    } else if (allLeadYes && g.managerSignoff === 'Yes' && g.qpmSignoff === 'Yes') {
+      readyHtml = '<span class="pill pill-deploy">YES &mdash; DEPLOY</span>';
+    } else if (allLeadYes && g.managerSignoff === 'Yes') {
+      readyHtml = '<span class="pill pill-awaiting">Awaiting QPM</span>';
+    } else if (allLeadYes) {
+      readyHtml = '<span class="pill pill-awaiting">Awaiting Manager</span>';
+    } else {
+      readyHtml = '<span class="pill pill-pending">Pending Lead</span>';
+    }
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="inline-input" value="${escapeHtml(g.behavior)}" oninput="state.grad[${idx}].behavior = this.value; scheduleUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}]));"></td>
+      <td>${selectInline(YN_OPTIONS, g.autofail, `state.grad[${idx}].autofail = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`)}</td>
+      <td>${selectInline(YNP_OPTIONS, g.pass, `state.grad[${idx}].pass = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`)}</td>
+      <td>${selectInline(YNP_OPTIONS, g.sample, `state.grad[${idx}].sample = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`)}</td>
+      <td>${selectInline(YNP_OPTIONS, g.complete, `state.grad[${idx}].complete = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`)}</td>
+      <td>${selectInline(YNP_OPTIONS, g.dup, `state.grad[${idx}].dup = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`)}</td>
+      <td>${selectInline(YNP_OPTIONS, g.leadSignoff, `state.grad[${idx}].leadSignoff = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`)}</td>
+      <td>${selectInline(YNP_OPTIONS, g.managerSignoff, `state.grad[${idx}].managerSignoff = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`, managerDisabled)}</td>
+      <td>${selectInline(YNP_OPTIONS, g.qpmSignoff, `state.grad[${idx}].qpmSignoff = this.value; immediateUpdate('signoff', '${_id}', clientToServer_grad(state.grad[${idx}])); renderGrad();`, qpmDisabled)}</td>
+      <td>${readyHtml}</td>
+      <td><div class="row-actions">
+        <button class="btn btn-small btn-danger" onclick="deleteRow('grad', ${idx})">Delete</button>
+      </div></td>
+    `;
+    body.appendChild(tr);
+  });
+}
+async function addGrad() {
+  pushUndo('Add sign-off entry');
+  const newRow = { behavior: '', autofail: 'No', pass: 'Pending', sample: 'Pending', complete: 'Pending', dup: 'Pending', leadSignoff: 'Pending', managerSignoff: 'Pending', qpmSignoff: 'Pending' };
+  if (isLiveMode()) {
+    startSaving();
+    try {
+      const result = await api.add('signoff', clientToServer_grad(newRow));
+      newRow._id = result.id;
+    } catch (err) {
+      showToast('Could not add: ' + err.message);
+      endSaving();
+      return;
+    }
+    endSaving();
+  }
+  state.grad.push(newRow);
+  renderGrad();
+}
+
+// ===================== MANUAL (inline editable) =====================
+function renderManual() {
+  const body = document.getElementById('manual-body');
+  body.innerHTML = '';
+  state.manual.forEach((m, idx) => {
+    const _id = m._id || '';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="inline-input" value="${escapeHtml(m.name)}" oninput="state.manual[${idx}].name = this.value; scheduleUpdate('manual_library', '${_id}', clientToServer_manual(state.manual[${idx}]));"></td>
+      <td>${selectInline(LOB_OPTIONS, m.lob, `state.manual[${idx}].lob = this.value; immediateUpdate('manual_library', '${_id}', clientToServer_manual(state.manual[${idx}]));`)}</td>
+      <td><textarea class="inline-input" oninput="state.manual[${idx}].reason = this.value; scheduleUpdate('manual_library', '${_id}', clientToServer_manual(state.manual[${idx}]));">${escapeHtml(m.reason)}</textarea></td>
+      <td><textarea class="inline-input" oninput="state.manual[${idx}].guidance = this.value; scheduleUpdate('manual_library', '${_id}', clientToServer_manual(state.manual[${idx}]));">${escapeHtml(m.guidance)}</textarea></td>
+      <td><div class="row-actions">
+        <button class="btn btn-small btn-danger" onclick="deleteRow('manual', ${idx})">Delete</button>
+      </div></td>
+    `;
+    body.appendChild(tr);
+  });
+}
+async function addManual() {
+  pushUndo('Add to Manual Score Library');
+  const newRow = { name: 'New behavior', lob: 'Service', reason: '', guidance: '' };
+  if (isLiveMode()) {
+    startSaving();
+    try {
+      const result = await api.add('manual_library', clientToServer_manual(newRow));
+      newRow._id = result.id;
+    } catch (err) {
+      showToast('Could not add: ' + err.message);
+      endSaving();
+      return;
+    }
+    endSaving();
+  }
+  state.manual.push(newRow);
+  renderManual();
+}
+
+// ===================== DELETE =====================
+function deleteRow(tab, idx) {
+  const arr = state[tab === 'builder' ? 'drafts' : tab === 'assessment' ? 'assessments' : tab];
+  const row = arr[idx];
+  const label = row.name || row.behavior || row.id || 'this row';
+  // Map client tab -> server tab name
+  const SERVER_TAB = {
+    intake: 'behavior_queue',
+    assessment: 'assessments',
+    assessments: 'assessments',
+    builder: 'drafts',
+    drafts: 'drafts',
+    tests: 'tests',
+    grad: 'signoff',
+    manual: 'manual_library'
+  };
+  confirmAction(
+    'Delete this row?',
+    `You're about to delete <strong>${escapeHtml(label)}</strong>. This can be undone via the Undo button.<br><br>Are you sure?`,
+    async () => {
+      pushUndo('Delete ' + label);
+      const serverTab = SERVER_TAB[tab];
+      if (isLiveMode() && row._id && serverTab) {
+        startSaving();
+        try {
+          await api.remove(serverTab, row._id);
+        } catch (err) {
+          showToast('Delete failed: ' + err.message);
+          endSaving();
+          return;
+        }
+        endSaving();
+      }
+      arr.splice(idx, 1);
+      if (tab === 'assessment' && assessmentEditing === idx) {
+        assessmentEditing = null;
+        assessmentSnapshot = null;
+      }
+      renderAll();
+      showToast('Deleted');
+    },
+    { confirmLabel: 'Yes, delete', confirmClass: 'btn-danger' }
+  );
+}
+
+// ===================== UNDO =====================
+document.getElementById('undo-btn').onclick = doUndo;
+
+// ===================== RENDER ALL =====================
+function renderAll() {
+  renderIntake();
+  renderAssessment();
+  renderBuilder();
+  renderTests();
+  renderGrad();
+  renderManual();
+}
+
+// ===================== EXPORT / IMPORT =====================
+const BACKUP_SCHEMA_VERSION = 1;
+
+function exportBackup() {
+  const payload = {
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    appName: 'Auto QA Conversion Workbook',
+    appVersion: 'v2.1',
+    state: {
+      intake: state.intake,
+      assessments: state.assessments,
+      drafts: state.drafts,
+      tests: state.tests,
+      grad: state.grad,
+      manual: state.manual
+    }
+  };
+  const json = JSON.stringify(payload, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  // Filename: auto-qa-backup-YYYY-MM-DD-HHMM.json
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const filename = `auto-qa-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+  showToast('Backup exported: ' + filename);
+}
+
+function importBackup(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    let payload;
+    try {
+      payload = JSON.parse(e.target.result);
+    } catch (err) {
+      confirmAction(
+        'Could not read file',
+        '<strong>That file isn\'t valid JSON.</strong><br><br>Make sure you\'re uploading a backup file previously exported from this workbook.',
+        () => {},
+        { confirmLabel: 'OK', confirmClass: 'btn-secondary' }
+      );
+      return;
+    }
+    // Validate schema
+    if (!payload.state || typeof payload.state !== 'object') {
+      confirmAction(
+        'Backup file is not valid',
+        'This JSON file doesn\'t look like a workbook backup. It\'s missing the expected data structure.',
+        () => {},
+        { confirmLabel: 'OK', confirmClass: 'btn-secondary' }
+      );
+      return;
+    }
+    if (payload.schemaVersion && payload.schemaVersion > BACKUP_SCHEMA_VERSION) {
+      confirmAction(
+        'Backup is from a newer version',
+        `This backup was created with schema version ${payload.schemaVersion}, but this workbook supports up to version ${BACKUP_SCHEMA_VERSION}. Loading it anyway may cause data to be lost or shown incorrectly.<br><br>Continue?`,
+        () => loadBackupConfirmed(payload),
+        { confirmLabel: 'Load anyway', confirmClass: 'btn-danger' }
+      );
+      return;
+    }
+    // Confirm before replacing data
+    const summary = describeBackup(payload);
+    confirmAction(
+      'Replace all current data?',
+      `Loading this backup will <strong>replace everything currently in the workbook</strong>. The current state will be lost (use Undo afterward to recover, but only the most recent change).<br><br><strong>Backup contains:</strong><br>${summary}`,
+      () => loadBackupConfirmed(payload),
+      { confirmLabel: 'Yes, load backup', confirmClass: 'btn-danger' }
+    );
+  };
+  reader.onerror = () => {
+    showToast('Could not read file');
+  };
+  reader.readAsText(file);
+}
+
+function describeBackup(payload) {
+  const s = payload.state || {};
+  const count = (arr) => Array.isArray(arr) ? arr.length : 0;
+  const exported = payload.exportedAt ? new Date(payload.exportedAt).toLocaleString() : 'unknown time';
+  return `Exported: ${escapeHtml(exported)}<br>` +
+    `Behavior Queue: ${count(s.intake)} rows<br>` +
+    `Assessments: ${count(s.assessments)} rows<br>` +
+    `Drafts: ${count(s.drafts)} rows<br>` +
+    `Test Cases: ${count(s.tests)} rows<br>` +
+    `Sign-off entries: ${count(s.grad)} rows<br>` +
+    `Manual Score Library: ${count(s.manual)} rows`;
+}
+
+async function loadBackupConfirmed(payload) {
+  pushUndo('Import backup');
+  const s = payload.state;
+
+  if (isLiveMode()) {
+    // Live mode: push to API via bulk import, then reload from API
+    startSaving();
+    try {
+      await api.importBulk(payload);
+      // Reload from API to get the new IDs
+      const [bq, asmts, drafts, tests, signoff, manual] = await Promise.all([
+        api.list('behavior_queue'),
+        api.list('assessments'),
+        api.list('drafts'),
+        api.list('tests'),
+        api.list('signoff'),
+        api.list('manual_library')
+      ]);
+      state.intake = bq.rows.map(mapServerToClient_intake);
+      state.assessments = asmts.rows.map(mapServerToClient_assessment);
+      state.drafts = drafts.rows.map(mapServerToClient_draft);
+      state.tests = tests.rows.map(mapServerToClient_test);
+      state.grad = signoff.rows.map(mapServerToClient_grad);
+      state.manual = manual.rows.map(mapServerToClient_manual);
+    } catch (err) {
+      showToast('Import failed: ' + err.message);
+      endSaving();
+      return;
+    }
+    endSaving();
+  } else {
+    // Demo mode: just replace in-memory state
+    state.intake = Array.isArray(s.intake) ? s.intake : [];
+    state.assessments = Array.isArray(s.assessments) ? s.assessments : [];
+    state.drafts = Array.isArray(s.drafts) ? s.drafts : [];
+    state.tests = Array.isArray(s.tests) ? s.tests : [];
+    state.grad = Array.isArray(s.grad) ? s.grad : [];
+    state.manual = Array.isArray(s.manual) ? s.manual : [];
+  }
+
+  assessmentEditing = null;
+  assessmentSnapshot = null;
+  renderAll();
+  showToast('Backup loaded');
+}
+
+document.getElementById('export-btn').onclick = exportBackup;
+document.getElementById('import-btn').onclick = () => {
+  document.getElementById('import-file').click();
+};
+document.getElementById('import-file').onchange = (e) => {
+  const file = e.target.files[0];
+  if (file) importBackup(file);
+  // Reset so the same file can be re-uploaded if needed
+  e.target.value = '';
+};
+
+// =====================================================
+// BOOT SEQUENCE
+// =====================================================
+async function boot() {
+  if (!isLiveMode()) {
+    // Demo mode - show banner and use in-memory sample data
+    const banner = document.getElementById('demo-mode-banner');
+    if (banner) banner.style.display = 'block';
+    setConnectionStatus('demo');
+    renderAll();
+    return;
+  }
+
+  // Live mode - banner stays hidden, load from API
+  setConnectionStatus('unknown');
+  document.querySelector('#conn-indicator .conn-label').textContent = 'Connecting...';
+
+  try {
+    await api.ping();
+    setConnectionStatus('live');
+    showToast('Connected. Loading data...');
+
+    // Fetch all tabs in parallel
+    const [bq, asmts, drafts, tests, signoff, manual] = await Promise.all([
+      api.list('behavior_queue'),
+      api.list('assessments'),
+      api.list('drafts'),
+      api.list('tests'),
+      api.list('signoff'),
+      api.list('manual_library')
+    ]);
+
+    // Map server-side rows back to client state shape
+    state.intake = bq.rows.map(mapServerToClient_intake);
+    state.assessments = asmts.rows.map(mapServerToClient_assessment);
+    state.drafts = drafts.rows.map(mapServerToClient_draft);
+    state.tests = tests.rows.map(mapServerToClient_test);
+    state.grad = signoff.rows.map(mapServerToClient_grad);
+    state.manual = manual.rows.map(mapServerToClient_manual);
+
+    renderAll();
+    showToast('Loaded ' + (bq.count + asmts.count + drafts.count + tests.count + signoff.count + manual.count) + ' rows');
+  } catch (err) {
+    setConnectionStatus('error', err.message);
+    const banner = document.getElementById('demo-mode-banner');
+    if (banner) {
+      banner.style.display = 'block';
+      banner.innerHTML = '<strong style="color: var(--tt-red);">Connection failed.</strong> Could not reach the Apps Script API. Falling back to demo mode with sample data. Error: ' + escapeHtml(err.message);
+      banner.style.background = 'var(--tt-red-tint)';
+      banner.style.borderBottomColor = 'var(--tt-red)';
+    }
+    renderAll();
+  }
+}
+
+// Map server row shapes (snake_case) back to client state shapes (camelCase, nested objects)
+function mapServerToClient_intake(r) {
+  return { _id: r.id, name: r.name || '', param: r.scorecard_parameter || '',
+    lob: r.lob || 'Service', autofail: r.autofail || 'No',
+    owner: r.owner || '', status: r.status || 'Intake' };
+}
+function mapServerToClient_assessment(r) {
+  return { _id: r.id, name: r.behavior_name || '',
+    answers: { q1: r.q1_transcript_verifiable || '', q2: r.q2_subjectivity || '',
+      q3: r.q3_clear_examples || '', q4: r.q4_external_context || '',
+      q5: r.q5_channel_consistent || '', q6: r.q6_autofail_or_compliance || '' } };
+}
+function mapServerToClient_draft(r) {
+  return { _id: r.id, name: r.behavior_name || '', intent: r.intent || '',
+    trigger: r.trigger_condition || '', positive: r.positive_examples || '',
+    negative: r.negative_examples || '', edge: r.edge_cases || '',
+    output: r.output_type || 'Yes/No' };
+}
+function mapServerToClient_test(r) {
+  return { _id: r.id, id: r.id, behavior: r.behavior_name || '',
+    interaction: r.interaction_reference || '', expected: r.expected || '',
+    actual: r.actual || '', notes: r.notes || '' };
+}
+function mapServerToClient_grad(r) {
+  return { _id: r.id, behavior: r.behavior_name || '', autofail: r.autofail || 'No',
+    pass: r.pass_criteria_met || 'Pending', sample: r.sample_size_met || 'Pending',
+    complete: r.components_complete || 'Pending', dup: r.duplicate_check_done || 'Pending',
+    leadSignoff: r.lead_qa_signoff || 'Pending',
+    managerSignoff: r.manager_signoff || 'Pending',
+    qpmSignoff: r.qpm_signoff || 'Pending' };
+}
+function mapServerToClient_manual(r) {
+  return { _id: r.id, name: r.behavior_name || '', lob: r.lob || 'Service',
+    reason: r.reason_kept_manual || '', guidance: r.manual_scoring_guidance || '' };
+}
+
+boot();
+</script>
+</body>
+</html>

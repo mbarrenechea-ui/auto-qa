@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Internal Thumbtack QA tool - not for public indexing
