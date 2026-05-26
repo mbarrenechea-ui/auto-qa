@@ -193,6 +193,142 @@
     background: var(--tt-green);
     color: var(--tt-white);
   }
+  .btn-ai {
+    background: linear-gradient(135deg, #7B3FF2 0%, #4F8EF7 100%);
+    color: var(--tt-white);
+    border: none;
+    font-weight: 600;
+  }
+  .btn-ai:hover {
+    background: linear-gradient(135deg, #6B2FE2 0%, #3F7EE7 100%);
+    box-shadow: 0 2px 8px rgba(123, 63, 242, 0.3);
+  }
+  .btn-ai:disabled {
+    background: var(--tt-gray);
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  .ai-modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4); display: none;
+    align-items: center; justify-content: center; z-index: 1000;
+  }
+  .ai-modal-overlay.active { display: flex; }
+  .ai-modal {
+    background: var(--tt-white); border-radius: 12px;
+    width: 90%; max-width: 1100px; max-height: 85vh;
+    overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  }
+  .ai-modal-header {
+    padding: 20px 28px; border-bottom: 1px solid var(--tt-gray-300);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ai-modal-header h2 {
+    margin: 0; font-size: 20px; font-weight: 700; color: var(--tt-black);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ai-modal-body {
+    padding: 20px 28px; overflow-y: auto; flex: 1;
+  }
+  .ai-notes {
+    background: linear-gradient(135deg, #F3EFFE 0%, #EBF1FE 100%);
+    padding: 14px 18px; border-radius: 8px; margin-bottom: 18px;
+    font-size: 13px; color: var(--tt-black); border-left: 3px solid #7B3FF2;
+  }
+  .ai-diff {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 18px;
+  }
+  .ai-diff-side {
+    border: 1px solid var(--tt-gray-300); border-radius: 8px;
+    padding: 12px 14px; background: var(--tt-gray-200);
+  }
+  .ai-diff-side h4 {
+    margin: 0 0 8px 0; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--tt-black-300); font-weight: 700;
+  }
+  .ai-diff-field {
+    margin-bottom: 14px;
+  }
+  .ai-diff-field-label {
+    font-size: 11px; font-weight: 700;
+    color: var(--tt-black-300); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .ai-diff-field-value {
+    font-size: 13px; color: var(--tt-black);
+    white-space: pre-wrap; line-height: 1.5;
+    max-height: 200px; overflow-y: auto;
+  }
+  .ai-diff-field-value:empty::after {
+    content: '(not set)'; color: var(--tt-gray); font-style: italic;
+  }
+  .ai-modal-footer {
+    padding: 16px 28px; border-top: 1px solid var(--tt-gray-300);
+    display: flex; justify-content: flex-end; gap: 10px;
+    background: var(--tt-gray-200);
+  }
+  .ai-loading {
+    text-align: center; padding: 60px 20px;
+    color: var(--tt-black-300);
+  }
+  .ai-loading-spinner {
+    display: inline-block; width: 32px; height: 32px;
+    border: 3px solid var(--tt-gray-300);
+    border-top-color: #7B3FF2; border-radius: 50%;
+    animation: ai-spin 0.8s linear infinite;
+  }
+  @keyframes ai-spin { to { transform: rotate(360deg); } }
+  .check-summary {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 8px; margin-bottom: 18px;
+    font-size: 14px;
+  }
+  .check-summary-error {
+    background: var(--tt-red-tint); border-left: 3px solid var(--tt-red);
+    color: var(--tt-black);
+  }
+  .check-summary-warning {
+    background: var(--tt-yellow-tint); border-left: 3px solid var(--tt-yellow);
+    color: var(--tt-black);
+  }
+  .check-summary-good {
+    background: var(--tt-green-tint); border-left: 3px solid var(--tt-green);
+    color: var(--tt-black);
+  }
+  .check-field {
+    margin-bottom: 14px; border: 1px solid var(--tt-gray-300);
+    border-radius: 8px; overflow: hidden;
+  }
+  .check-field-label {
+    background: var(--tt-gray-200); padding: 8px 14px;
+    font-size: 12px; font-weight: 700; color: var(--tt-black-300);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--tt-gray-300);
+  }
+  .check-finding {
+    display: flex; gap: 10px; padding: 10px 14px;
+    border-bottom: 1px solid var(--tt-gray-300);
+    background: var(--tt-white);
+  }
+  .check-finding:last-child { border-bottom: none; }
+  .check-finding-icon {
+    flex-shrink: 0; font-size: 14px; line-height: 20px;
+  }
+  .check-finding-body { flex: 1; }
+  .check-finding-message {
+    font-size: 13px; font-weight: 600; color: var(--tt-black);
+    line-height: 1.4;
+  }
+  .check-finding-detail {
+    font-size: 12px; color: var(--tt-black-300);
+    margin-top: 4px; line-height: 1.5;
+  }
+  .check-finding-good .check-finding-message { color: var(--tt-green); font-weight: 500; }
+  .check-finding-warning .check-finding-message { color: #B47800; }
+  .check-finding-error .check-finding-message { color: var(--tt-red); }
   .btn-success:hover { background: #259A6E; }
   .btn-small {
     padding: 5px 10px;
@@ -755,6 +891,22 @@
   </div>
 </div>
 
+<!-- Rule Quality Check Modal -->
+<div class="ai-modal-overlay" id="ai-modal-overlay">
+  <div class="ai-modal">
+    <div class="ai-modal-header">
+      <h2><span style="font-size: 22px;">&#x2728;</span> Rule Quality Check</h2>
+      <button class="btn btn-secondary" onclick="closeCheckModal()" style="padding: 4px 12px;">Close</button>
+    </div>
+    <div class="ai-modal-body" id="ai-modal-body">
+      <!-- Content rendered dynamically -->
+    </div>
+    <div class="ai-modal-footer" id="ai-modal-footer">
+      <!-- Buttons rendered dynamically -->
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <div class="app">
@@ -847,7 +999,7 @@
       <ol>
         <li>Behaviors move through the workflow as a team. Analysts may pick up or hand off behaviors at any stage based on workload.</li>
         <li>Pass criteria: 80% calibration standard, 90% for auto-fail / caution-flagged behaviors.</li>
-        <li>Minimum sample: 50 interactions standard, higher for auto-fail or caution-flagged.</li>
+        <li>Minimum sample: 100 interactions required to assess accuracy. Size may vary based on confidence-level calculation and the number of available interactions.</li>
         <li>Don't force automation. Manual Score Library is a valid outcome.</li>
         <li><strong>Sequential sign-off:</strong> Each gate is locked until the previous one signs off.</li>
         <li>Quarterly review of Manual Score Library &mdash; items may become automatable later.</li>
@@ -896,19 +1048,19 @@
 
       <div class="doc-callout">
         <div class="doc-callout-title">Sequential sign-off rule</div>
-        <div class="doc-callout-body">Every rule moves through three sequential gates in this order: <strong>Lead QA &rarr; QA Manager &rarr; QPM (final).</strong> Lead QA reviews every checklist criterion and marks each Yes. Then Manager reviews and signs off. Then QPM provides final approval. Each gate stays Pending until the previous one is cleared. Auto-fail and non-auto-fail rules follow the same sign-off sequence &mdash; the only difference is the validation threshold (90% / 100 samples vs 80% / 50 samples).</div>
+        <div class="doc-callout-body">Every rule moves through three sequential gates in this order: <strong>Lead QA &rarr; QA Manager &rarr; QPM (final).</strong> Lead QA reviews every checklist criterion and marks each Yes. Then Manager reviews and signs off. Then QPM provides final approval. Each gate stays Pending until the previous one is cleared. Auto-fail and non-auto-fail rules follow the same sign-off sequence &mdash; the only difference is the calibration threshold (90% vs 80%).</div>
       </div>
 
       <h2>4. Validation pass criteria</h2>
       <table class="doc-table">
-        <thead><tr><th>Behavior type</th><th style="width: 25%;">Min calibration</th><th style="width: 25%;">Min sample</th></tr></thead>
+        <thead><tr><th>Behavior type</th><th style="width: 25%;">Min calibration</th><th style="width: 35%;">Min sample</th></tr></thead>
         <tbody>
-          <tr><td>Standard behavior</td><td><strong>80%</strong></td><td>50 interactions</td></tr>
-          <tr><td>Automate with caution flag</td><td><strong>90%</strong></td><td>100 interactions</td></tr>
-          <tr><td>Auto-fail or compliance</td><td><strong>90%</strong></td><td>100 interactions</td></tr>
+          <tr><td>Standard behavior</td><td><strong>80%</strong></td><td rowspan="3" style="vertical-align: middle;">100+ interactions (may vary by confidence level)</td></tr>
+          <tr><td>Automate with caution flag</td><td><strong>90%</strong></td></tr>
+          <tr><td>Auto-fail or compliance</td><td><strong>90%</strong></td></tr>
         </tbody>
       </table>
-      <p>Sample must include both positive and negative cases. Minimum negative cases: 30% of total sample.</p>
+      <p>Sample must include both positive and negative cases. Minimum negative cases: 30% of total sample. <strong>Note:</strong> 100 interactions is the floor for assessing accuracy. Final sample size may vary based on confidence-level calculation and the number of available interactions for the behavior.</p>
 
       <h2>5. Manual Score Library</h2>
       <p>Behaviors that should remain manually scored route to the Manual Score Library tab. Each entry requires approval before being added. The library is reviewed quarterly by QPM &mdash; as Gen AI capabilities improve or as the team develops better rule-writing skills, items can be re-assessed and potentially moved into automation.</p>
@@ -984,6 +1136,9 @@
     <div class="toolbar">
       <select id="builder-select" onchange="loadDraft()" style="max-width: 320px; padding: 8px 12px; border: 1px solid var(--tt-gray); border-radius: 6px; font-family: inherit; font-size: 13px;"></select>
       <button class="btn" onclick="addDraft()">+ New draft</button>
+      <button class="btn btn-ai" id="refine-btn" onclick="checkCurrentDraft()" title="Run a rule-quality check: missing examples, vague language, broad triggers, etc.">
+        <span style="font-size: 14px;">&#x2728;</span> Check this rule
+      </button>
     </div>
     <div id="builder-form"></div>
   </div>
@@ -1749,6 +1904,255 @@ function renderBuilder() {
   }
   loadDraft();
 }
+// =====================================================
+// RULE QUALITY CHECKER (Rule Builder)
+// =====================================================
+// Runs a hard-coded set of best-practice checks on the current rule draft.
+// No AI call - all checks are local JavaScript. Predictable, instant, no quotas.
+//
+// To tune the subjective-word check: edit the SUBJECTIVE_WORDS list below.
+// Words on this list will be flagged as "needs an objective anchor" when they
+// appear in the rule intent. Add or remove freely.
+
+const SUBJECTIVE_WORDS = [
+  'empathy', 'empathetic',
+  'tone', 'tonality',
+  'attitude',
+  'professional', 'professionalism',
+  'friendly', 'friendliness',
+  'polite', 'politeness',
+  'rude', 'rudeness',
+  'rapport',
+  'positive', 'negative',
+  'helpful', 'unhelpful',
+  'engaged', 'engagement',
+  'enthusiastic', 'enthusiasm',
+  'caring',
+  'genuine', 'genuinely',
+  'warm', 'warmth'
+];
+
+// Words that suggest broad/unanchored triggers
+const BROAD_TRIGGER_WORDS = [
+  'throughout', 'anytime', 'always', 'ever', 'at any point',
+  'in the call', 'during the call'
+];
+
+// Words that suggest the intent is instructional rather than detection-oriented
+const INSTRUCTIONAL_PREFIXES = [
+  'agent should', 'agent must', 'agent needs to', 'agent has to',
+  'the agent should', 'the agent must',
+  'analysts should', 'we should'
+];
+
+let checkResultsCurrent = null;  // last check results
+let checkResultsDraftIdx = null;
+
+function checkCurrentDraft() {
+  if (state.drafts.length === 0) {
+    showToast('No draft to check. Create a draft first.');
+    return;
+  }
+  const idx = parseInt(document.getElementById('builder-select').value || 0);
+  const d = state.drafts[idx];
+  checkResultsDraftIdx = idx;
+  checkResultsCurrent = runQualityChecks(d);
+  showCheckModal();
+}
+
+function runQualityChecks(draft) {
+  const findings = {
+    intent:   [],
+    trigger:  [],
+    positive: [],
+    negative: [],
+    edge:     [],
+    output:   []
+  };
+
+  // ---------- INTENT CHECKS ----------
+  const intent = (draft.intent || '').trim();
+  if (!intent) {
+    findings.intent.push({ severity: 'error', message: 'Intent is missing.',
+      detail: 'The rule needs a one-sentence intent describing what the AI should detect.' });
+  } else {
+    const wordCount = intent.split(/\s+/).filter(Boolean).length;
+    if (wordCount < 10) {
+      findings.intent.push({ severity: 'warning', message: 'Intent is short (' + wordCount + ' words).',
+        detail: 'Short intents tend to be too vague. Aim for a sentence with a clear actor (agent / customer), a specific behavior, and any timing or context constraints.' });
+    }
+    // Subjective words
+    const lowerIntent = intent.toLowerCase();
+    const found = SUBJECTIVE_WORDS.filter(w => new RegExp('\\b' + w + '\\b').test(lowerIntent));
+    if (found.length > 0) {
+      findings.intent.push({ severity: 'warning', message: 'Intent uses subjective language: ' + found.join(', ') + '.',
+        detail: 'Subjective words are hard for AI to detect reliably. Anchor them to observable behavior. Instead of "agent showed empathy," try "agent verbally acknowledged the customer\'s stated concern using specific reference to the issue raised."' });
+    }
+    // Instructional prefix
+    const instructional = INSTRUCTIONAL_PREFIXES.find(p => lowerIntent.startsWith(p));
+    if (instructional) {
+      findings.intent.push({ severity: 'warning', message: 'Intent starts with instructional language ("' + instructional + '").',
+        detail: 'Rules should describe what to DETECT, not what the agent SHOULD do. Rewrite from the detector\'s perspective: "Agent stated X" rather than "Agent should state X."' });
+    }
+    // No verb check (rough heuristic - check for very short, noun-only phrases)
+    if (wordCount <= 4 && !/\b(stated|said|gave|offered|asked|provided|confirmed|disclosed|acknowledged|mentioned|explained|delivered|expressed|verified|recognized)\b/i.test(intent)) {
+      findings.intent.push({ severity: 'warning', message: 'Intent may lack an action verb.',
+        detail: 'Detection rules work best when they describe a specific observable action: "agent stated the disclosure," "agent acknowledged the concern," "agent asked the qualifying question."' });
+    }
+    if (findings.intent.length === 0) {
+      findings.intent.push({ severity: 'good', message: 'Intent looks well-structured.', detail: '' });
+    }
+  }
+
+  // ---------- TRIGGER CHECKS ----------
+  const trigger = (draft.trigger || '').trim();
+  if (!trigger) {
+    findings.trigger.push({ severity: 'error', message: 'Trigger is missing.',
+      detail: 'The trigger defines WHEN the rule fires. Without it, the AI doesn\'t know what window or speaker to evaluate.' });
+  } else {
+    const lowerTrig = trigger.toLowerCase();
+    const broad = BROAD_TRIGGER_WORDS.find(w => lowerTrig.includes(w));
+    if (broad) {
+      findings.trigger.push({ severity: 'warning', message: 'Trigger uses broad language ("' + broad + '").',
+        detail: 'Vague triggers cause false positives. Specify a window: "in the first 30 seconds of the call," "after the customer states a complaint," "during the closing of the call."' });
+    }
+    // Speaker check
+    if (!/\b(agent|customer|caller|representative|rep|user|client)\b/i.test(lowerTrig)) {
+      findings.trigger.push({ severity: 'warning', message: 'Trigger does not mention a speaker.',
+        detail: 'Specify whose speech triggers the rule. "Agent speaker only" prevents the rule from firing on customer or IVR speech.' });
+    }
+    if (findings.trigger.length === 0) {
+      findings.trigger.push({ severity: 'good', message: 'Trigger has a clear scope.', detail: '' });
+    }
+  }
+
+  // ---------- POSITIVE EXAMPLES ----------
+  const positive = (draft.positive || '').trim();
+  if (!positive) {
+    findings.positive.push({ severity: 'error', message: 'No positive examples.',
+      detail: 'Add at least 3 concrete examples of the rule firing correctly. Use real quotes when possible.' });
+  } else {
+    const lines = positive.split(/\n/).filter(l => l.trim().length > 0);
+    if (lines.length < 3) {
+      findings.positive.push({ severity: 'error', message: 'Only ' + lines.length + ' positive example(s); need at least 3.',
+        detail: 'Three is the minimum. Vary the phrasing so the AI learns the pattern, not the exact words.' });
+    }
+    // Heuristic: any quotes?
+    if (!/"/.test(positive) && !/'/.test(positive)) {
+      findings.positive.push({ severity: 'warning', message: 'No quoted examples found.',
+        detail: 'Real quotes from actual interactions outperform paraphrased descriptions. "Agent: \'I understand this delay has been frustrating\'" is better than "agent acknowledged frustration."' });
+    }
+    if (findings.positive.length === 0) {
+      findings.positive.push({ severity: 'good', message: lines.length + ' positive examples provided.', detail: '' });
+    }
+  }
+
+  // ---------- NEGATIVE EXAMPLES ----------
+  const negative = (draft.negative || '').trim();
+  if (!negative) {
+    findings.negative.push({ severity: 'error', message: 'No negative examples.',
+      detail: 'This is the #1 cause of bad rule calibration. Without negative examples, the rule fires on edge cases you didn\'t anticipate. Add 3+ examples of cases that LOOK like positive matches but shouldn\'t fire.' });
+  } else {
+    const lines = negative.split(/\n/).filter(l => l.trim().length > 0);
+    if (lines.length < 3) {
+      findings.negative.push({ severity: 'error', message: 'Only ' + lines.length + ' negative example(s); need at least 3.',
+        detail: 'Three is the minimum. Negative examples should be LOOKALIKES - cases that might trip up the rule, not random unrelated content.' });
+    }
+    if (findings.negative.length === 0) {
+      findings.negative.push({ severity: 'good', message: lines.length + ' negative examples provided.', detail: '' });
+    }
+  }
+
+  // ---------- EDGE CASES ----------
+  const edge = (draft.edge || '').trim();
+  if (!edge) {
+    findings.edge.push({ severity: 'warning', message: 'No edge cases documented.',
+      detail: 'Edge cases are situations where humans hesitate. The AI will hesitate too. Document at least one: "What if the agent paraphrases?" "What if the customer says it instead?" "What if the customer interrupts?"' });
+  } else {
+    findings.edge.push({ severity: 'good', message: 'Edge cases documented.', detail: '' });
+  }
+
+  // ---------- OUTPUT TYPE ----------
+  if (!draft.output) {
+    findings.output.push({ severity: 'error', message: 'Output type not set.', detail: 'Pick Yes/No or Yes/No/N/A.' });
+  } else if (draft.output === 'Yes/No/N/A') {
+    findings.output.push({ severity: 'warning', message: 'Output is Yes/No/N/A.',
+      detail: 'N/A makes scoring more complex. Make sure your edge cases section explicitly describes when an interaction qualifies for N/A rather than No.' });
+  } else {
+    findings.output.push({ severity: 'good', message: 'Output type set: ' + draft.output, detail: '' });
+  }
+
+  // Calculate summary counts
+  const allFindings = Object.values(findings).flat();
+  const errors = allFindings.filter(f => f.severity === 'error').length;
+  const warnings = allFindings.filter(f => f.severity === 'warning').length;
+  const goods = allFindings.filter(f => f.severity === 'good').length;
+  return { findings, errors, warnings, goods, total: allFindings.length };
+}
+
+function showCheckModal() {
+  const r = checkResultsCurrent;
+  document.getElementById('ai-modal-overlay').classList.add('active');
+
+  const renderField = (label, items) => {
+    return '<div class="check-field"><div class="check-field-label">' + escapeHtml(label) + '</div>' +
+      items.map(item => {
+        const icon = item.severity === 'error' ? '&#x1F534;'
+                   : item.severity === 'warning' ? '&#x1F7E1;'
+                   : '&#x1F7E2;';
+        const colorClass = 'check-finding-' + item.severity;
+        return '<div class="check-finding ' + colorClass + '">' +
+               '<div class="check-finding-icon">' + icon + '</div>' +
+               '<div class="check-finding-body">' +
+                 '<div class="check-finding-message">' + escapeHtml(item.message) + '</div>' +
+                 (item.detail ? '<div class="check-finding-detail">' + escapeHtml(item.detail) + '</div>' : '') +
+               '</div></div>';
+      }).join('') +
+    '</div>';
+  };
+
+  // Summary banner
+  let summaryClass, summaryText, summaryIcon;
+  if (r.errors > 0) {
+    summaryClass = 'check-summary-error';
+    summaryIcon = '&#x26A0;&#xFE0F;';
+    summaryText = r.errors + ' issue' + (r.errors === 1 ? '' : 's') + ' to fix' +
+                  (r.warnings > 0 ? ', ' + r.warnings + ' warning' + (r.warnings === 1 ? '' : 's') : '');
+  } else if (r.warnings > 0) {
+    summaryClass = 'check-summary-warning';
+    summaryIcon = '&#x1F7E1;';
+    summaryText = r.warnings + ' warning' + (r.warnings === 1 ? '' : 's') + ' to review';
+  } else {
+    summaryClass = 'check-summary-good';
+    summaryIcon = '&#x2705;';
+    summaryText = 'Rule looks well-structured. Ready for validation.';
+  }
+
+  document.getElementById('ai-modal-body').innerHTML =
+    '<div class="check-summary ' + summaryClass + '">' +
+      '<span style="font-size: 22px;">' + summaryIcon + '</span>' +
+      '<div><strong>' + summaryText + '</strong></div>' +
+    '</div>' +
+    renderField('1. Rule Intent', r.findings.intent) +
+    renderField('2. Trigger Condition', r.findings.trigger) +
+    renderField('3. Positive Examples', r.findings.positive) +
+    renderField('4. Negative Examples', r.findings.negative) +
+    renderField('5. Edge Cases', r.findings.edge) +
+    renderField('6. Output Type', r.findings.output) +
+    '<div style="background: var(--tt-gray-200); padding: 12px 16px; border-radius: 6px; font-size: 12px; color: var(--tt-black-300); margin-top: 16px;">' +
+      '<strong>About this check:</strong> These findings are based on common rule-writing pitfalls. They are guidelines, not absolute rules. Your domain knowledge always trumps the checker. Pass criteria are still validated against real interactions in the Test Cases tab.' +
+    '</div>';
+
+  document.getElementById('ai-modal-footer').innerHTML =
+    '<button class="btn btn-secondary" onclick="closeCheckModal()">Close</button>';
+}
+
+function closeCheckModal() {
+  document.getElementById('ai-modal-overlay').classList.remove('active');
+  checkResultsCurrent = null;
+  checkResultsDraftIdx = null;
+}
+
 function loadDraft() {
   if (state.drafts.length === 0) return;
   const idx = parseInt(document.getElementById('builder-select').value || 0);
